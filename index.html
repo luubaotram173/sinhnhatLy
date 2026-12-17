@@ -1,7 +1,7 @@
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#082a25">
-<title>Một món quà nhỏ dành cho Ly</title>
+<title>Một món quà nhỏ bất ngờ</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&display=swap');
 :root{--deep:#071d1a;--forest:#0d352d;--jade:#24614e;--mint:#bfd7bd;--cream:#fff6df;--paper:#fbf1d8;--gold:#d6b36c;--gold2:#f5dfaa;--ink:#264c3d;--muted:#71816d;--ease:cubic-bezier(.2,.8,.2,1)}
@@ -869,6 +869,11 @@
 #cover.opened .cover-inner{animation:coverFade .6s .55s both}
 @keyframes coverFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:650px){.cover-sub{font-size:12px}.cover-btn{padding:14px 28px}}
+/* Trạng thái nhạc nền thiếu file + nút phát lại */
+.bgm-status{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);max-width:min(92vw,540px);padding:12px 18px;border-radius:14px;background:rgba(38,24,14,.9);color:#ffe8bd;border:1px solid rgba(233,206,140,.45);font-size:13px;line-height:1.55;box-shadow:0 12px 32px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:all .35s ease;z-index:9999;text-align:center}
+.bgm-status.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+.bgm-replay{position:fixed;right:18px;bottom:18px;z-index:9998;width:46px;height:46px;border-radius:50%;border:1px solid rgba(233,206,140,.55);background:rgba(38,24,14,.72);color:#f2d48f;font-size:19px;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.bgm-replay:hover{background:rgba(74,48,24,.88)}
 </style>
 <link rel="icon" type="image/png" href="https://sf16-sg.tiktokcdn.com/obj/eden-sg/ulogpquha/favicon.png" data-html-page-server-default-icon="true">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script></head>
@@ -878,8 +883,8 @@
 <section id="cover" class="scene active" aria-label="Mở màn">
   <div class="cover-glow"></div>
   <div class="cover-inner">
-    <div class="cover-eyebrow">A Little Gift · For Ly</div>
-    <h1 class="cover-title">Âm nhạc và những kỷ niệm<br>gửi riêng Ly</h1>
+    <div class="cover-eyebrow">A Little Surprise · Bất ngờ nhỏ</div>
+    <h1 class="cover-title">Âm nhạc và những kỷ niệm<br>của một người đặc biệt</h1>
     <p class="cover-sub">Bốn chương nhỏ: đĩa xoay cùng nhạc nền, tiếng piano, những tấm ảnh, lá thư và chiếc bánh sinh nhật. Bấm mở màn để bắt đầu — nhạc sẽ chạy nhẹ theo từng trang.</p>
     <button class="gold-button cover-btn" id="openCurtain">🎼 Mở màn</button>
     <div class="cover-hint">Âm thanh bật ngay sau khi bạn bấm nút</div>
@@ -987,7 +992,7 @@
   <div class="piano-content">
     <div class="eyebrow">NOW IT'S YOUR TURN</div>
     <h2>Mình cùng đánh thức bài hát nhé</h2>
-    <p class="piano-lead">Hãy nhấn theo từng phím đang phát sáng. Mỗi lần chạm sẽ vang lên một nốt piano thật; khi ghép đủ giai điệu, món quà bất ngờ sẽ dành cho Ly.</p>
+    <p class="piano-lead">Hãy nhấn theo từng phím đang phát sáng. Mỗi lần chạm sẽ vang lên một nốt piano thật; khi ghép đủ giai điệu, món quà bất ngờ sẽ hiện ra.</p>
     <div class="piano-target"><div class="target-pill">Nốt tiếp theo <strong id="nextNote">G</strong></div><div class="target-pill"><strong id="stepCount">0 / 12</strong></div></div>
     <div class="progress-wrap"><div class="progress-fill" id="pianoProgress"></div></div>
     <div class="piano-help" id="pianoHelp">Chạm đúng phím đang sáng — không cần vội nhé.</div>
@@ -1103,19 +1108,22 @@
   <div class="bday-action"><div class="bday-instruction" id="bdayInstruction">Nhắm mắt, thổi nhẹ và điều ước thật đẹp nhé…</div></div>
   <button class="gold-button final-replay" id="replay">↺ XEM LẠI MÓN QUÀ</button>
 </section>
-<audio id="bgmMain" src="./audio/thanh-xuan-da-lad.mp3" preload="auto" loop></audio>
+<!-- Nhạc nền: đặt file ./audio/thanh-xuan-da-lad.mp3 cùng thư mục với file HTML -->
+<audio id="bgmMain" src="./audio/nhac.mp3" preload="auto" loop></audio>
 <script>
 'use strict';
 const photoFiles=['1.jpg','2.jpg','3.jpg','4.jpg','5.jpg','6.jpg','7.jpg','8.JPG','9.JPG','10.JPG','11.JPG','12.JPG','13.jpg','14.JPG','15.jpg','16.JPG'];
-/* ===== Ảnh: dán đường dẫn thư mục trên GitHub vào PHOTO_BASE để ảnh tự tải =====
+/* ============================================================
+   NHẠC NỀN: dùng cố định thư mục ./audio/ cạnh file HTML.
+   Chỉ cần đặt file tên đúng: thanh-xuan-da-lad.mp3  vào thư mục audio/.
+
+   ẢNH: nếu muốn lấy ảnh từ GitHub, dán URL thư mục (repo Public, có dấu / cuối)
+   vào PHOTO_BASE; để trống '' thì lấy ảnh trong ./anh_chi_Ly/ cạnh file HTML.
    Ví dụ:
-   const PHOTO_BASE='https://raw.githubusercontent.com/ten-taikhoan/ten-kho/main/anh_chi_Ly/';
-   Để trống '' thì dùng ảnh trong thư mục ./anh_chi_Ly/ cạnh file HTML. */
+   const PHOTO_BASE='https://raw.githubusercontent.com/ten-taikhoan/ten-repo/main/anh_chi_Ly/';
+   ============================================================ */
 const PHOTO_BASE='';
 function photoURL(name){return (PHOTO_BASE||'./anh_chi_Ly/')+name;}
-/* ===== Nhạc nền: dán đường dẫn file trên GitHub nếu muốn, ví dụ .../main/audio/ ===== */
-const AUDIO_BASE='';
-function audioURL(name){return (AUDIO_BASE||'./audio/')+name;}
 // GitHub/Linux phân biệt hoa-thường đuôi file: thử tên gốc, rồi .jpg, rồi .JPG
 function attachPhoto(img,idx){
   const name=photoFiles[idx]||photoFiles[0];
@@ -1143,9 +1151,16 @@ const scenes=['cover','intro','piano','garland','finale','birthday'].map(x=>docu
 let audioCtx=null,masterGain=null,pianoStep=0,playingSong=false;
 const bgm=document.getElementById('bgmMain');
 const bgmVol={cover:0,intro:.5,piano:.15,garland:.34,finale:.26,birthday:.22};
-function bgmSet(v,ms=650){if(!bgm)return;if(v>0){const p=bgm.play();if(p&&p.catch)p.catch(()=>{});}const from=bgm.volume||0,steps=Math.max(1,Math.round(ms/120));let i=0;const id=setInterval(()=>{i++;bgm.volume=+(from+(v-from)*i/steps).toFixed(3);if(i>=steps){clearInterval(id);if(v===0)bgm.pause();}},120);}
-if(bgm){bgm.addEventListener('error',()=>{bgm.dataset.missing='1';});}
+// Dò vài vị trí/tên thư mục thường gặp nếu file nhạc chưa đặt đúng chỗ
+const bgmSrcs=['./audio/thanh-xuan-da-lad.mp3','./Audio/thanh-xuan-da-lad.mp3','./thanh-xuan-da-lad.mp3'];
+let bgmTry=0,bgmMissing=false;
+function bgmToast(show,msg){let t=document.getElementById('bgmStatus');if(!t){t=document.createElement('div');t.id='bgmStatus';t.className='bgm-status';document.body.appendChild(t);}t.textContent=msg||'';t.classList.toggle('show',!!show);}
+function bgmNextSource(){bgmTry++;if(bgmTry<bgmSrcs.length){bgm.src=bgmSrcs[bgmTry];bgm.load();}else{bgmMissing=true;if(location.protocol==='file:'){bgmToast(true,'Chưa tìm thấy nhạc: hãy bỏ file thanh-xuan-da-lad.mp3 vào thư mục audio/ cùng chỗ file HTML, rồi tải lại trang và bấm Mở màn.');}}}
+if(bgm){bgm.addEventListener('error',bgmNextSource);bgm.addEventListener('loadeddata',()=>{bgmMissing=false;bgmToast(false);});}
+function bgmSet(v,ms=650){if(!bgm)return;if(v>0){try{bgm.load();const p=bgm.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}}const from=bgm.volume||0,steps=Math.max(1,Math.round(ms/120));let i=0;const id=setInterval(()=>{i++;bgm.volume=+(from+(v-from)*i/steps).toFixed(3);if(i>=steps){clearInterval(id);if(v===0)bgm.pause();}},120);}
 function showScene(id){scenes.forEach(s=>s.classList.toggle('active',s.id===id));const v=bgmVol[id];if(typeof v==='number')bgmSet(v,700);}
+// Nút nhỏ phát lại nhạc nền bất cứ lúc nào
+(function(){const b=document.createElement('button');b.className='bgm-replay';b.title='Phát lại nhạc nền';b.textContent='♪';b.addEventListener('click',()=>{if(!bgm)return;bgm.load();const p=bgm.play();if(p&&p.catch)p.catch(()=>{});bgmSet(.45,600);});document.body.appendChild(b);})();
 function later(fn,ms){return setTimeout(fn,ms)}
 function initAudio(){const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return false;if(!audioCtx){audioCtx=new Ctx();masterGain=audioCtx.createGain();masterGain.gain.value=.92;masterGain.connect(audioCtx.destination);}if(audioCtx.state==='suspended')audioCtx.resume();return true;}
 // Additive, short-decay partials create a warm piano-like tone without any external audio file.
@@ -1386,8 +1401,6 @@ function buildSparkles(){
 buildPhotoCake();
 // Áp PHOTO_BASE (ví dụ link GitHub) cho mọi thẻ ảnh tĩnh trong HTML, kèm dò hoa/thường đuôi file
 document.querySelectorAll('img[src*="anh_chi_Ly/"]').forEach(im=>{const m=(im.getAttribute('src')||'').match(/(\d+)\.(jpe?g)/i);const idx=m?Math.max(0,parseInt(m[1],10)-1):0;attachPhoto(im,idx);});
-// Áp AUDIO_BASE (ví dụ link GitHub) cho thẻ nhạc nền
-if(AUDIO_BASE){const a=document.getElementById('bgmMain');if(a)a.src=audioURL('thanh-xuan-da-lad.mp3');}
 buildSparkles();
 
 // Three.js scene: procedural bronze texture, floating drum, orbital light rings, tonearm and metallic notes.
