@@ -850,12 +850,44 @@
 @keyframes cakeWedgeServe{0%{opacity:0;transform:translate(18px,44px) rotate(-5deg) scale(.8)}24%{opacity:1;transform:translate(10px,26px) rotate(-2deg) scale(.95)}62%{transform:translate(38px,8px) rotate(5deg) scale(1)}100%{opacity:1;transform:translate(44px,4px) rotate(5deg) scale(1)}}
 @keyframes cakeKnifeServe{0%{opacity:0;transform:translate(56px,-40px) rotate(-24deg)}22%{opacity:1;transform:translate(32px,-16px) rotate(-24deg)}50%{opacity:1;transform:translate(-10px,26px) rotate(-16deg)}66%{opacity:1;transform:translate(-6px,30px) rotate(-18deg)}86%{opacity:0;transform:translate(40px,-16px) rotate(-28deg)}100%{opacity:0;transform:translate(52px,-30px) rotate(-30deg)}}
 .cake-fork{right:6%;bottom:30px;transform:rotate(18deg)}
+
+/* ===== Opening cover: curtain rises after “Mở màn” ===== */
+#cover{background:radial-gradient(ellipse at 50% 36%,#1e5c48 0,#0f3a2e 52%,#071f19 100%);color:#f6e6b8}
+.cover-glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 28%,rgba(233,196,110,.20),transparent 56%);pointer-events:none}
+.cover-inner{position:relative;z-index:5;text-align:center;max-width:720px;padding:0 22px}
+.cover-eyebrow{font-size:10px;letter-spacing:.42em;color:#d8bd7c;text-transform:uppercase;margin-bottom:18px}
+.cover-title{font:italic 500 clamp(28px,4.6vw,54px)/1.2 'Playfair Display',Georgia,serif;color:#fbeecb;text-shadow:0 4px 24px rgba(0,0,0,.4);margin:0 0 18px}
+.cover-sub{font:italic clamp(13px,1.4vw,17px)/1.8 'Playfair Display',Georgia,serif;color:#c9d8bf;margin:0 auto 30px;max-width:560px}
+.cover-btn{font-size:13px;padding:16px 36px}
+.cover-hint{margin-top:16px;font-size:10px;letter-spacing:.18em;color:#9fb8a4;text-transform:uppercase}
+.cover-curtain{position:absolute;top:0;bottom:0;width:50.6%;z-index:4;background:linear-gradient(180deg,#144234,#0a2a22 58%,#061c17);transition:transform 1.25s cubic-bezier(.72,0,.18,1)}
+.cover-curtain:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(233,196,110,.05) 0 26px,transparent 26px 54px)}
+.cover-c-left{left:0;border-right:1px solid rgba(233,196,110,.25)}
+.cover-c-right{right:0;border-left:1px solid rgba(233,196,110,.25)}
+#cover.opened .cover-c-left{transform:translateX(-102%)}
+#cover.opened .cover-c-right{transform:translateX(102%)}
+#cover.opened .cover-inner{animation:coverFade .6s .55s both}
+@keyframes coverFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:650px){.cover-sub{font-size:12px}.cover-btn{padding:14px 28px}}
 </style>
 <link rel="icon" type="image/png" href="https://sf16-sg.tiktokcdn.com/obj/eden-sg/ulogpquha/favicon.png" data-html-page-server-default-icon="true">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script></head>
 <body>
 <!-- SCENE 1: animated Dong Son bronze drum music installation; no video, no title or controls -->
-<section id="intro" class="scene active" aria-label="Trống đồng Đông Sơn và máy phát nhạc">
+<!-- SCENE 0: opening cover; curtain rises on the click -->
+<section id="cover" class="scene active" aria-label="Mở màn">
+  <div class="cover-glow"></div>
+  <div class="cover-inner">
+    <div class="cover-eyebrow">A Little Gift · For Ly</div>
+    <h1 class="cover-title">Âm nhạc và những kỷ niệm<br>gửi riêng Ly</h1>
+    <p class="cover-sub">Bốn chương nhỏ: đĩa xoay cùng nhạc nền, tiếng piano, những tấm ảnh, lá thư và chiếc bánh sinh nhật. Bấm mở màn để bắt đầu — nhạc sẽ chạy nhẹ theo từng trang.</p>
+    <button class="gold-button cover-btn" id="openCurtain">🎼 Mở màn</button>
+    <div class="cover-hint">Âm thanh bật ngay sau khi bạn bấm nút</div>
+  </div>
+  <span class="cover-curtain cover-c-left"></span>
+  <span class="cover-curtain cover-c-right"></span>
+</section>
+<section id="intro" class="scene" aria-label="Trống đồng Đông Sơn và máy phát nhạc">
   <div class="intro-atmosphere" aria-hidden="true"></div>
   <svg id="drumFallback" class="drum-fallback" viewBox="0 0 1000 650" role="img" aria-label="Trống đồng Đông Sơn với các vòng sáng và tay kim loại" style="display: block;">
     <defs>
@@ -1071,9 +1103,28 @@
   <div class="bday-action"><div class="bday-instruction" id="bdayInstruction">Nhắm mắt, thổi nhẹ và điều ước thật đẹp nhé…</div></div>
   <button class="gold-button final-replay" id="replay">↺ XEM LẠI MÓN QUÀ</button>
 </section>
+<audio id="bgmMain" src="./audio/thanh-xuan-da-lad.mp3" preload="auto" loop></audio>
 <script>
 'use strict';
 const photoFiles=['1.jpg','2.jpg','3.jpg','4.jpg','5.jpg','6.jpg','7.jpg','8.JPG','9.JPG','10.JPG','11.JPG','12.JPG','13.jpg','14.JPG','15.jpg','16.JPG'];
+/* ===== Ảnh: dán đường dẫn thư mục trên GitHub vào PHOTO_BASE để ảnh tự tải =====
+   Ví dụ:
+   const PHOTO_BASE='https://raw.githubusercontent.com/ten-taikhoan/ten-kho/main/anh_chi_Ly/';
+   Để trống '' thì dùng ảnh trong thư mục ./anh_chi_Ly/ cạnh file HTML. */
+const PHOTO_BASE='';
+function photoURL(name){return (PHOTO_BASE||'./anh_chi_Ly/')+name;}
+/* ===== Nhạc nền: dán đường dẫn file trên GitHub nếu muốn, ví dụ .../main/audio/ ===== */
+const AUDIO_BASE='';
+function audioURL(name){return (AUDIO_BASE||'./audio/')+name;}
+// GitHub/Linux phân biệt hoa-thường đuôi file: thử tên gốc, rồi .jpg, rồi .JPG
+function attachPhoto(img,idx){
+  const name=photoFiles[idx]||photoFiles[0];
+  const stem=name.replace(/\.[^.]+$/,'');
+  const variants=[photoURL(name),photoURL(stem+'.jpg'),photoURL(stem+'.JPG')].filter((v,i,a)=>a.indexOf(v)===i);
+  let k=0;
+  img.onerror=function(){k++;if(k<variants.length){img.src=variants[k];}else{img.style.opacity='.12';const cell=img.closest('.cake-shot');if(cell)cell.classList.add('missing');img.alt='Chưa tìm thấy ảnh '+(idx+1);}};
+  img.src=variants[0];
+}
 const captions=[
 'Mong chị luôn giữ được nụ cười rất riêng này.','Một khoảnh khắc nhỏ, nhưng đáng nhớ thật lâu.','Chúc chị luôn gặp những người làm ngày dài dịu lại.','Có những điều bình dị rồi sẽ thành kỷ niệm đẹp.',
 'Mong những dự định chị ấp ủ đều có ngày thành hình.','Tuổi mới thêm nhiều chuyến đi và chuyện vui bất ngờ.','Mong quanh chị luôn có những người thật lòng thương.','Chúc chị đón nhận mọi điều tốt đẹp mình xứng đáng.',
@@ -1088,9 +1139,13 @@ const fullSong=[
 ['F5',.30],['F5',.30],['E5',.60],['C5',.60],['D5',.60],['C5',1.10]
 ];
 const freq={G3:196,A3:220,C4:261.63,E4:329.63,G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99};
-const scenes=['intro','piano','garland','finale','birthday'].map(x=>document.getElementById(x));
+const scenes=['cover','intro','piano','garland','finale','birthday'].map(x=>document.getElementById(x));
 let audioCtx=null,masterGain=null,pianoStep=0,playingSong=false;
-function showScene(id){scenes.forEach(s=>s.classList.toggle('active',s.id===id));}
+const bgm=document.getElementById('bgmMain');
+const bgmVol={cover:0,intro:.5,piano:.15,garland:.34,finale:.26,birthday:.22};
+function bgmSet(v,ms=650){if(!bgm)return;if(v>0){const p=bgm.play();if(p&&p.catch)p.catch(()=>{});}const from=bgm.volume||0,steps=Math.max(1,Math.round(ms/120));let i=0;const id=setInterval(()=>{i++;bgm.volume=+(from+(v-from)*i/steps).toFixed(3);if(i>=steps){clearInterval(id);if(v===0)bgm.pause();}},120);}
+if(bgm){bgm.addEventListener('error',()=>{bgm.dataset.missing='1';});}
+function showScene(id){scenes.forEach(s=>s.classList.toggle('active',s.id===id));const v=bgmVol[id];if(typeof v==='number')bgmSet(v,700);}
 function later(fn,ms){return setTimeout(fn,ms)}
 function initAudio(){const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return false;if(!audioCtx){audioCtx=new Ctx();masterGain=audioCtx.createGain();masterGain.gain.value=.92;masterGain.connect(audioCtx.destination);}if(audioCtx.state==='suspended')audioCtx.resume();return true;}
 // Additive, short-decay partials create a warm piano-like tone without any external audio file.
@@ -1121,15 +1176,20 @@ function enterPiano(){
     showScene('piano');resetPiano();
   },3750);
 }
-// Hands-free cinematic sequence: horn notes gather, bow draws and the musical arrow launches automatically.
-introAutoTimer=later(enterPiano,6300);
+// Curtain rises on the cover button; only then does the vinyl scene and BGM begin.
+document.getElementById('openCurtain').addEventListener('click',()=>{
+  initAudio();
+  const cover=document.getElementById('cover');cover.classList.add('opened');
+  bgmSet(.5,1100);
+  later(()=>{cover.classList.remove('active');showScene('intro');introAutoTimer=later(enterPiano,6300);},1250);
+});
 
 function resetPiano(){pianoStep=0;playingSong=false;document.getElementById('piano').classList.remove('revealing');document.getElementById('birthdayReveal').classList.remove('show');document.getElementById('pianoHelp').textContent='Chạm đúng phím đang sáng — không cần vội nhé.';updatePianoUI();}
 function updatePianoUI(){document.getElementById('nextNote').textContent=pianoPhrase[pianoStep]?.replace(/[0-9]/g,'')||'✓';document.getElementById('stepCount').textContent=`${pianoStep} / ${pianoPhrase.length}`;document.getElementById('pianoProgress').style.width=`${pianoStep/pianoPhrase.length*100}%`;document.querySelectorAll('.key').forEach(k=>k.classList.toggle('target',!playingSong&&k.dataset.note===pianoPhrase[pianoStep]));}
 function tapKey(note,button){if(playingSong)return;initAudio();pianoTone(note,0,.5,.78);button.classList.add('pressed');later(()=>button.classList.remove('pressed'),160);if(note!==pianoPhrase[pianoStep]){document.getElementById('pianoHelp').textContent='Thử lại nhé — phím đang sáng là nốt tiếp theo.';return;}pianoStep++;document.getElementById('pianoHelp').textContent=pianoStep===12?'Bạn đã ghép được giai điệu rồi!':'Đúng rồi, thêm một nốt nữa thôi…';updatePianoUI();if(pianoStep===pianoPhrase.length)playBirthdaySong();}
 document.querySelectorAll('.key').forEach(k=>k.addEventListener('click',()=>tapKey(k.dataset.note,k)));
 function confetti(){const box=document.getElementById('confetti');box.innerHTML='';for(let i=0;i<65;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.animationDelay=Math.random()*2.5+'s';p.style.animationDuration=(3+Math.random()*2)+'s';box.appendChild(p);}}
-function playBirthdaySong(){playingSong=true;updatePianoUI();document.getElementById('piano').classList.add('revealing');document.getElementById('pianoHelp').textContent='Lắng nghe nhé… món quà này dành riêng cho Ly.';document.getElementById('birthdayReveal').classList.add('show');confetti();if(!audioCtx)initAudio();let totalMs=0;if(audioCtx){let t=.35;fullSong.forEach(([n,d],i)=>{pianoTone(n,t,d*.94,.92);if([0,6,12,19].includes(i)){const chordMap={0:['C4','E4','G4'],6:['G3','B4','D5'],12:['C4','E4','G4'],19:['C4','E4','G4']};softChord(chordMap[i],t,.8);}t+=d;if([5,11,18].includes(i))t+=.32;});totalMs=(t+1.6)*1000;}else{totalMs=9000;}later(()=>{showScene('garland');beginGarlandReveal();},totalMs);}
+function playBirthdaySong(){playingSong=true;bgmSet(.08,500);updatePianoUI();document.getElementById('piano').classList.add('revealing');document.getElementById('pianoHelp').textContent='Lắng nghe nhé… món quà này dành riêng cho Ly.';document.getElementById('birthdayReveal').classList.add('show');confetti();if(!audioCtx)initAudio();let totalMs=0;if(audioCtx){let t=.35;fullSong.forEach(([n,d],i)=>{pianoTone(n,t,d*.94,.92);if([0,6,12,19].includes(i)){const chordMap={0:['C4','E4','G4'],6:['G3','B4','D5'],12:['C4','E4','G4'],19:['C4','E4','G4']};softChord(chordMap[i],t,.8);}t+=d;if([5,11,18].includes(i))t+=.32;});totalMs=(t+1.6)*1000;}else{totalMs=9000;}later(()=>{showScene('garland');beginGarlandReveal();},totalMs);}
 
 let garlandRun=0;
 const wait=(ms)=>new Promise(resolve=>setTimeout(resolve,ms));
@@ -1145,8 +1205,7 @@ function buildGarland(){
       const bulb=document.createElement('div');bulb.className='bulb';
       const clip=document.createElement('div');clip.className='clip';
       const paper=document.createElement('div');paper.className='photo-paper';
-      const img=document.createElement('img');img.src='./anh_chi_Ly/'+photoFiles[idx];img.alt='Kỷ niệm '+(idx+1);img.loading='eager';
-      img.onerror=function(){this.style.opacity='.12';this.alt='Chưa tìm thấy ảnh '+photoFiles[idx];};
+      const img=document.createElement('img');img.alt='Kỷ niệm '+(idx+1);img.loading='eager';attachPhoto(img,idx);
       const cap=document.createElement('div');cap.className='photo-caption';cap.textContent=String(idx+1).padStart(2,'0');
       paper.append(img,cap);item.append(cord,bulb,clip,paper);r.appendChild(item);
     }
@@ -1301,7 +1360,7 @@ document.getElementById('replay').addEventListener('click',()=>{
   document.querySelectorAll('.hang-item').forEach(x=>x.classList.remove('lit','spotlit'));
   document.querySelectorAll('.hang-item').forEach(x=>x.classList.add('waiting'));
   document.getElementById('garlandWall').classList.remove('all-lit');document.getElementById('photoFocus').classList.remove('show');
-  document.getElementById('birthdayReveal').classList.remove('show');document.getElementById('finaleSparkles').classList.remove('burst');showScene('intro');resetPiano();introAutoTimer=later(enterPiano,5600);
+  document.getElementById('birthdayReveal').classList.remove('show');document.getElementById('finaleSparkles').classList.remove('burst');document.getElementById('cover').classList.remove('opened');showScene('intro');resetPiano();introAutoTimer=later(enterPiano,5600);
 });
 buildGarland();
 // Memory-photo cake: all 16 photos baked onto three frosting tiers.
@@ -1312,8 +1371,7 @@ function buildPhotoCake(){
     groups[t].forEach(idx=>{
       const cell=document.createElement('div');cell.className='cake-shot';
       cell.style.setProperty('--d',(0.3+t*0.22+idx*0.055)+'s');
-      const img=document.createElement('img');img.src='./anh_chi_Ly/'+photoFiles[idx];img.alt='Kỷ niệm '+(idx+1);img.loading='eager';
-      img.onerror=()=>cell.classList.add('missing');
+      const img=document.createElement('img');img.alt='Kỷ niệm '+(idx+1);img.loading='eager';attachPhoto(img,idx);
       const num=document.createElement('span');num.className='cake-shot-num';num.textContent=String(idx+1).padStart(2,'0');
       cell.append(img,num);band.appendChild(cell);
     });
@@ -1326,6 +1384,10 @@ function buildSparkles(){
     s.style.animationDelay=(Math.random()*3.4)+'s';s.style.fontSize=(9+Math.random()*9)+'px';host.appendChild(s);}
 }
 buildPhotoCake();
+// Áp PHOTO_BASE (ví dụ link GitHub) cho mọi thẻ ảnh tĩnh trong HTML, kèm dò hoa/thường đuôi file
+document.querySelectorAll('img[src*="anh_chi_Ly/"]').forEach(im=>{const m=(im.getAttribute('src')||'').match(/(\d+)\.(jpe?g)/i);const idx=m?Math.max(0,parseInt(m[1],10)-1):0;attachPhoto(im,idx);});
+// Áp AUDIO_BASE (ví dụ link GitHub) cho thẻ nhạc nền
+if(AUDIO_BASE){const a=document.getElementById('bgmMain');if(a)a.src=audioURL('thanh-xuan-da-lad.mp3');}
 buildSparkles();
 
 // Three.js scene: procedural bronze texture, floating drum, orbital light rings, tonearm and metallic notes.
