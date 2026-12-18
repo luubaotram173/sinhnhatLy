@@ -851,24 +851,47 @@
 @keyframes cakeKnifeServe{0%{opacity:0;transform:translate(56px,-40px) rotate(-24deg)}22%{opacity:1;transform:translate(32px,-16px) rotate(-24deg)}50%{opacity:1;transform:translate(-10px,26px) rotate(-16deg)}66%{opacity:1;transform:translate(-6px,30px) rotate(-18deg)}86%{opacity:0;transform:translate(40px,-16px) rotate(-28deg)}100%{opacity:0;transform:translate(52px,-30px) rotate(-30deg)}}
 .cake-fork{right:6%;bottom:30px;transform:rotate(18deg)}
 
-/* ===== Opening cover: curtain rises after “Mở màn” ===== */
-#cover{background:radial-gradient(ellipse at 50% 36%,#1e5c48 0,#0f3a2e 52%,#071f19 100%);color:#f6e6b8}
-.cover-glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 28%,rgba(233,196,110,.20),transparent 56%);pointer-events:none}
-.cover-inner{position:relative;z-index:5;text-align:center;max-width:720px;padding:0 22px}
-.cover-eyebrow{font-size:10px;letter-spacing:.42em;color:#d8bd7c;text-transform:uppercase;margin-bottom:18px}
-.cover-title{font:italic 500 clamp(28px,4.6vw,54px)/1.2 'Playfair Display',Georgia,serif;color:#fbeecb;text-shadow:0 4px 24px rgba(0,0,0,.4);margin:0 0 18px}
-.cover-sub{font:italic clamp(13px,1.4vw,17px)/1.8 'Playfair Display',Georgia,serif;color:#c9d8bf;margin:0 auto 30px;max-width:560px}
-.cover-btn{font-size:13px;padding:16px 36px}
-.cover-hint{margin-top:16px;font-size:10px;letter-spacing:.18em;color:#9fb8a4;text-transform:uppercase}
-.cover-curtain{position:absolute;top:0;bottom:0;width:50.6%;z-index:4;background:linear-gradient(180deg,#144234,#0a2a22 58%,#061c17);transition:transform 1.25s cubic-bezier(.72,0,.18,1)}
-.cover-curtain:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(233,196,110,.05) 0 26px,transparent 26px 54px)}
-.cover-c-left{left:0;border-right:1px solid rgba(233,196,110,.25)}
-.cover-c-right{right:0;border-left:1px solid rgba(233,196,110,.25)}
-#cover.opened .cover-c-left{transform:translateX(-102%)}
-#cover.opened .cover-c-right{transform:translateX(102%)}
-#cover.opened .cover-inner{animation:coverFade .6s .55s both}
-@keyframes coverFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:650px){.cover-sub{font-size:12px}.cover-btn{padding:14px 28px}}
+/* ===== NEW 3D OPENING: flower bloom → galaxy padlock → golden key unlock ===== */
+#opening{background:radial-gradient(ellipse at 50% 44%,#1a4a3f 0,#0b2c26 46%,#03130f 100%);cursor:pointer}
+#openCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.open-vignette{position:absolute;inset:0;z-index:3;pointer-events:none;box-shadow:inset 0 0 24vmax rgba(2,12,10,.85)}
+.open-hint{position:absolute;left:0;right:0;bottom:10%;z-index:5;text-align:center;transition:opacity .6s ease,transform .6s ease;pointer-events:none}
+.open-hint .oh-title{font:italic 500 clamp(22px,3.4vw,38px)/1.25 'Playfair Display',Georgia,serif;color:#f9ecc4;text-shadow:0 4px 26px rgba(0,0,0,.55);margin:0 0 10px}
+.open-hint .oh-sub{font-size:9px;letter-spacing:.34em;text-transform:uppercase;color:#bfd2b8}
+.open-hint .oh-pulse{width:52px;height:52px;margin:16px auto 0;border-radius:50%;border:1px solid #f0d89a;color:#f6e3a6;display:grid;place-items:center;font-size:19px;animation:ohPulse 1.9s ease-out infinite}
+@keyframes ohPulse{0%{box-shadow:0 0 0 0 rgba(240,216,154,.45)}70%{box-shadow:0 0 0 20px rgba(240,216,154,0)}100%{box-shadow:0 0 0 0 rgba(240,216,154,0)}}
+.open-hint.gone{opacity:0;transform:translateY(12px)}
+.open-flash{position:absolute;inset:0;z-index:4;background:radial-gradient(circle at 50% 46%,#fff3c8 0%,transparent 62%);opacity:0;pointer-events:none;transition:opacity .5s ease}
+.open-flash.on{opacity:.85}
+
+/* --- surprise 3D stage (replaces the tap-the-piano-keyboard game) --- */
+.game-stage{position:absolute;inset:0;z-index:1;pointer-events:none}
+#gameCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.piano-content{pointer-events:none;align-self:start;margin-top:4.5vh}
+
+/* --- blessing sticky-notes cloud (thay cho bản nhạc birthday) --- */
+#wishes{background:linear-gradient(160deg,#ffe6f0 0%,#ffd8e8 34%,#fdeedd 72%,#f6e2c6 100%);color:#6b4157;overflow:hidden}
+.wish-bg{position:absolute;inset:0;opacity:.55;pointer-events:none;
+  background-image:radial-gradient(circle at 12% 18%,#ffffff 0 2px,transparent 3px),radial-gradient(circle at 78% 12%,#ffffff 0 2px,transparent 3px),radial-gradient(circle at 26% 66%,#ffffff 0 2px,transparent 3px),radial-gradient(circle at 88% 58%,#ffffff 0 2px,transparent 3px),radial-gradient(circle at 48% 88%,#ffffff 0 2px,transparent 3px)}
+.wish-cloud{position:absolute;inset:0;z-index:2}
+.wish-note{position:absolute;width:min(196px,25vw,190px);padding:14px 15px 15px 24px;border-radius:12px;
+  box-shadow:0 10px 22px rgba(150,90,120,.20);font:500 clamp(11px,1.15vw,14px)/1.45 'Playfair Display',Georgia,serif;color:#5c4658;
+  opacity:0;transform:translateY(26px) rotate(var(--r,0deg)) scale(.85);
+  animation:wishPop .62s cubic-bezier(.18,.9,.24,1) forwards;animation-delay:var(--d,0s)}
+.wish-note:before{content:"♡";position:absolute;top:8px;left:10px;font-size:12px;opacity:.5}
+.wish-note.c-p{background:#ffd9e7}.wish-note.c-y{background:#fff3b8}.wish-note.c-m{background:#d9f3e2}.wish-note.c-l{background:#e4ddff}.wish-note.c-b{background:#d9ecff}
+@keyframes wishPop{to{opacity:1;transform:translateY(0) rotate(var(--r,0deg)) scale(1)}}
+.wish-title{position:absolute;left:50%;top:50%;transform:translate(-50%,-44%) scale(.8);z-index:6;text-align:center;opacity:0;pointer-events:none;width:min(860px,92vw);padding:24px 34px 22px;border-radius:26px;background:rgba(255,250,252,.72);border:1px solid rgba(255,255,255,.75);backdrop-filter:blur(3px);box-shadow:0 18px 44px rgba(200,130,165,.24);
+  transition:opacity .8s ease,transform .9s cubic-bezier(.18,.9,.24,1)}
+.wish-title.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.wish-title .eyebrow{color:#b06a86;letter-spacing:.24em;font-size:clamp(10px,1vw,13px);font-weight:600}
+.wish-title h2{font:italic 700 clamp(30px,5vw,58px)/1.14 'Playfair Display',Georgia,serif;color:#c05f86;
+  text-shadow:0 2px 0 rgba(255,255,255,.7);margin:8px 0 6px}
+.wish-title p{font:italic clamp(12px,1.3vw,16px) 'Playfair Display',Georgia,serif;color:#8a5a70;margin:0}
+.wish-next{position:absolute;left:50%;bottom:3.5%;transform:translateX(-50%);z-index:7;opacity:0;pointer-events:none;transition:opacity .5s}
+#wishes.active .wish-next{opacity:1;pointer-events:auto}
+#wishes.active .wish-next:hover{transform:translate(-50%,-3px)}
+@media(max-width:650px){.wish-note{width:34vw;padding:10px 10px 11px 18px;font-size:10px}.wish-title h2{font-size:28px}}
 /* Trạng thái nhạc nền thiếu file + nút phát lại */
 .bgm-status{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);max-width:min(92vw,540px);padding:12px 18px;border-radius:14px;background:rgba(38,24,14,.9);color:#ffe8bd;border:1px solid rgba(233,206,140,.45);font-size:13px;line-height:1.55;box-shadow:0 12px 32px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:all .35s ease;z-index:9999;text-align:center}
 .bgm-status.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
@@ -879,18 +902,16 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script></head>
 <body>
 <!-- SCENE 1: animated Dong Son bronze drum music installation; no video, no title or controls -->
-<!-- SCENE 0: opening cover; curtain rises on the click -->
-<section id="cover" class="scene active" aria-label="Mở màn">
-  <div class="cover-glow"></div>
-  <div class="cover-inner">
-    <div class="cover-eyebrow">A Little Surprise · Bất ngờ nhỏ</div>
-    <h1 class="cover-title">Âm nhạc và những kỷ niệm<br>của một người đặc biệt</h1>
-    <p class="cover-sub">Bốn chương nhỏ: đĩa xoay cùng nhạc nền, tiếng piano, những tấm ảnh, lá thư và chiếc bánh sinh nhật. Bấm mở màn để bắt đầu — nhạc sẽ chạy nhẹ theo từng trang.</p>
-    <button class="gold-button cover-btn" id="openCurtain">🎼 Mở màn</button>
-    <div class="cover-hint">Âm thanh bật ngay sau khi bạn bấm nút</div>
+<!-- SCENE 0: 3D opening — flower blooms full screen → galaxy padlock → golden key unlocks it -->
+<section id="opening" class="scene active" aria-label="Mở màn 3D">
+  <canvas id="openCanvas" aria-hidden="true"></canvas>
+  <div class="open-vignette" aria-hidden="true"></div>
+  <div class="open-flash" id="openFlash" aria-hidden="true"></div>
+  <div class="open-hint" id="openHint">
+    <div class="oh-title">Một món quà nhỏ đang nở đây</div>
+    <div class="oh-sub">CHẠM VÀO MÀN HÌNH ĐỂ BẮT ĐẦU</div>
+    <div class="oh-pulse">♪</div>
   </div>
-  <span class="cover-curtain cover-c-left"></span>
-  <span class="cover-curtain cover-c-right"></span>
 </section>
 <section id="intro" class="scene" aria-label="Trống đồng Đông Sơn và máy phát nhạc">
   <div class="intro-atmosphere" aria-hidden="true"></div>
@@ -987,32 +1008,32 @@
 </section>
 
 <!-- SCENE 2: playable piano; 12-note phrase leads into full song -->
-<section id="piano" class="scene" aria-label="Chơi đàn piano">
+<section id="piano" class="scene" aria-label="Gom nốt nhạc 3D">
   <div class="piano-glow"></div>
   <div class="piano-content">
-    <div class="eyebrow">NOW IT'S YOUR TURN</div>
-    <h2>Mình cùng đánh thức bài hát nhé</h2>
-    <p class="piano-lead">Hãy nhấn theo từng phím đang phát sáng. Mỗi lần chạm sẽ vang lên một nốt piano thật; khi ghép đủ giai điệu, món quà bất ngờ sẽ hiện ra.</p>
-    <div class="piano-target"><div class="target-pill">Nốt tiếp theo <strong id="nextNote">G</strong></div><div class="target-pill"><strong id="stepCount">0 / 12</strong></div></div>
-    <div class="progress-wrap"><div class="progress-fill" id="pianoProgress"></div></div>
-    <div class="piano-help" id="pianoHelp">Chạm đúng phím đang sáng — không cần vội nhé.</div>
-    <div class="keyboard-wrap"><div class="keyboard" id="keyboard">
-      <button class="key" data-note="G4"><span class="key-octave">04</span><span class="key-note">G</span></button>
-      <button class="key" data-note="A4"><span class="key-octave">04</span><span class="key-note">A</span></button>
-      <button class="key" data-note="B4"><span class="key-octave">04</span><span class="key-note">B</span></button>
-      <button class="key" data-note="C5"><span class="key-octave">05</span><span class="key-note">C</span></button>
-      <button class="key" data-note="D5"><span class="key-octave">05</span><span class="key-note">D</span></button>
-      <button class="key" data-note="E5"><span class="key-octave">05</span><span class="key-note">E</span></button>
-      <button class="key" data-note="F5"><span class="key-octave">05</span><span class="key-note">F</span></button>
-      <button class="key" data-note="G5"><span class="key-octave">05</span><span class="key-note">G</span></button>
-    </div><div class="piano-black" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div></div>
+    <div class="eyebrow">A LITTLE SURPRISE</div>
+    <h2>Món quà nhỏ xoay nhẹ đây này</h2>
+    <p class="piano-lead">Cùng chiêm ngưỡng nhé — hộp quà sẽ tự mở, để lại một điều ngọt ngào dành riêng cho Ly.</p>
   </div>
+  <div class="game-stage" aria-hidden="false"><canvas id="gameCanvas"></canvas></div>
   <div class="birthday-reveal" id="birthdayReveal">
     <div class="reveal-rays" aria-hidden="true"></div>
     <div class="reveal-notes" aria-hidden="true"><span>♪</span><span>♫</span><span>♬</span><span>♪</span><span>♫</span><span>♩</span><span>♬</span><span>♪</span></div>
     <div class="confetti" id="confetti"></div>
     <div class="birthday-card"><div class="eyebrow">THIS LITTLE MELODY IS FOR YOU</div><h3>Happy Birthday, Ly!</h3><p>Mong tuổi mới của chị có thật nhiều niềm vui,<br>những điều dịu dàng và những bất ngờ thật đẹp. ♡</p></div>
   </div>
+</section>
+
+<!-- SCENE 2b: pastel blessing sticky notes appear one by one, then a big birthday wish -->
+<section id="wishes" class="scene" aria-label="Những lời chúc dành cho Ly">
+  <div class="wish-bg" aria-hidden="true"></div>
+  <div class="wish-cloud" id="wishCloud"></div>
+  <div class="wish-title" id="wishTitle">
+    <div class="eyebrow">HAPPY BIRTHDAY · LY YÊU</div>
+    <h2>Chúc Mừng Sinh Nhật Ly</h2>
+    <p>Tuổi mới ngập tràn niềm vui, bình an và thật nhiều yêu thương ♡</p>
+  </div>
+  <button class="gold-button wish-next" id="wishNext">Xem những kỷ niệm của Ly ♡</button>
 </section>
 
 <!-- SCENE 3: all photos are present from the beginning; each one enlarges, receives its wish, then returns illuminated -->
@@ -1108,14 +1129,14 @@
   <div class="bday-action"><div class="bday-instruction" id="bdayInstruction">Nhắm mắt, thổi nhẹ và điều ước thật đẹp nhé…</div></div>
   <button class="gold-button final-replay" id="replay">↺ XEM LẠI MÓN QUÀ</button>
 </section>
-<!-- Nhạc nền: đặt file ./audio/thanh-xuan-da-lad.mp3 cùng thư mục với file HTML -->
+<!-- Nhạc nền: đặt file ./audio/nhac.mp3 cùng thư mục với file HTML; nhạc chạy sau khi hoa nở xong -->
 <audio id="bgmMain" src="./audio/nhac.mp3" preload="auto" loop></audio>
 <script>
 'use strict';
 const photoFiles=['1.jpg','2.jpg','3.jpg','4.jpg','5.jpg','6.jpg','7.jpg','8.JPG','9.JPG','10.JPG','11.JPG','12.JPG','13.jpg','14.JPG','15.jpg','16.JPG'];
 /* ============================================================
    NHẠC NỀN: dùng cố định thư mục ./audio/ cạnh file HTML.
-   Chỉ cần đặt file tên đúng: thanh-xuan-da-lad.mp3  vào thư mục audio/.
+   Chỉ cần đặt file tên đúng: nhac.mp3 vào thư mục audio/; nhạc chạy sau khi hoa nở xong.
 
    ẢNH: nếu muốn lấy ảnh từ GitHub, dán URL thư mục (repo Public, có dấu / cuối)
    vào PHOTO_BASE; để trống '' thì lấy ảnh trong ./anh_chi_Ly/ cạnh file HTML.
@@ -1139,7 +1160,6 @@ const captions=[
 'Cảm ơn chị đã góp thêm sắc màu cho những ngày này.','Mong chị luôn đủ bình yên để lắng nghe lòng mình.','Mỗi ngày đều có một lý do nhỏ để mỉm cười nhé.','Cứ rực rỡ theo cách rất riêng của chị nha.',
 'Mong chúng ta còn nhiều dịp gặp nhau và chụp ảnh mới.','Giữ lại những niềm vui giản dị như khoảnh khắc này.','Chúc con đường phía trước luôn có ánh sáng dịu dàng.','Và mong câu chuyện của mình còn nhiều trang thật đẹp.'
 ];
-const pianoPhrase=['G4','G4','A4','G4','C5','B4','G4','G4','A4','G4','D5','C5'];
 const fullSong=[
 ['G4',.30],['G4',.30],['A4',.60],['G4',.60],['C5',.60],['B4',.90],
 ['G4',.30],['G4',.30],['A4',.60],['G4',.60],['D5',.60],['C5',.90],
@@ -1147,15 +1167,15 @@ const fullSong=[
 ['F5',.30],['F5',.30],['E5',.60],['C5',.60],['D5',.60],['C5',1.10]
 ];
 const freq={G3:196,A3:220,C4:261.63,E4:329.63,G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99};
-const scenes=['cover','intro','piano','garland','finale','birthday'].map(x=>document.getElementById(x));
-let audioCtx=null,masterGain=null,pianoStep=0,playingSong=false;
+const scenes=['opening','intro','piano','wishes','garland','finale','birthday'].map(x=>document.getElementById(x));
+let audioCtx=null,masterGain=null,playingSong=false;
 const bgm=document.getElementById('bgmMain');
-const bgmVol={cover:0,intro:.5,piano:.15,garland:.34,finale:.26,birthday:.22};
+const bgmVol={opening:0,intro:.5,piano:.15,wishes:.32,garland:.34,finale:.26,birthday:.22};
 // Dò vài vị trí/tên thư mục thường gặp nếu file nhạc chưa đặt đúng chỗ
-const bgmSrcs=['./audio/thanh-xuan-da-lad.mp3','./Audio/thanh-xuan-da-lad.mp3','./thanh-xuan-da-lad.mp3'];
+const bgmSrcs=['./audio/nhac.mp3','./audio/thanh-xuan-da-lad.mp3','./Audio/thanh-xuan-da-lad.mp3','./thanh-xuan-da-lad.mp3'];
 let bgmTry=0,bgmMissing=false;
 function bgmToast(show,msg){let t=document.getElementById('bgmStatus');if(!t){t=document.createElement('div');t.id='bgmStatus';t.className='bgm-status';document.body.appendChild(t);}t.textContent=msg||'';t.classList.toggle('show',!!show);}
-function bgmNextSource(){bgmTry++;if(bgmTry<bgmSrcs.length){bgm.src=bgmSrcs[bgmTry];bgm.load();}else{bgmMissing=true;if(location.protocol==='file:'){bgmToast(true,'Chưa tìm thấy nhạc: hãy bỏ file thanh-xuan-da-lad.mp3 vào thư mục audio/ cùng chỗ file HTML, rồi tải lại trang và bấm Mở màn.');}}}
+function bgmNextSource(){bgmTry++;if(bgmTry<bgmSrcs.length){bgm.src=bgmSrcs[bgmTry];bgm.load();}else{bgmMissing=true;if(location.protocol==='file:'){bgmToast(true,'Chưa tìm thấy nhạc nền: hãy đặt file nhạc (nhac.mp3) trong thư mục audio/ cùng chỗ file HTML, rồi tải lại trang.');}}}
 if(bgm){bgm.addEventListener('error',bgmNextSource);bgm.addEventListener('loadeddata',()=>{bgmMissing=false;bgmToast(false);});}
 function bgmSet(v,ms=650){if(!bgm)return;if(v>0){try{bgm.load();const p=bgm.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}}const from=bgm.volume||0,steps=Math.max(1,Math.round(ms/120));let i=0;const id=setInterval(()=>{i++;bgm.volume=+(from+(v-from)*i/steps).toFixed(3);if(i>=steps){clearInterval(id);if(v===0)bgm.pause();}},120);}
 function showScene(id){scenes.forEach(s=>s.classList.toggle('active',s.id===id));const v=bgmVol[id];if(typeof v==='number')bgmSet(v,700);}
@@ -1191,20 +1211,80 @@ function enterPiano(){
     showScene('piano');resetPiano();
   },3750);
 }
-// Curtain rises on the cover button; only then does the vinyl scene and BGM begin.
-document.getElementById('openCurtain').addEventListener('click',()=>{
+// First touch unlocks audio; the 3D opening cinematic then runs by itself.
+// Nhạc nền (audio/nhac.mp3) chỉ bắt đầu sau khi hoa nở xong.
+let openedOnce=false,openFinished=false,bgmStarted=false;
+document.getElementById('opening').addEventListener('pointerdown',startOpeningOnce,{passive:true});
+function startOpeningOnce(){
+  if(openedOnce)return;openedOnce=true;
   initAudio();
-  const cover=document.getElementById('cover');cover.classList.add('opened');
-  bgmSet(.5,1100);
-  later(()=>{cover.classList.remove('active');showScene('intro');introAutoTimer=later(enterPiano,6300);},1250);
-});
+  const hint=document.getElementById('openHint');if(hint)hint.classList.add('gone');
+  runOpeningCinematic();
+}
+function finishOpening(){
+  if(openFinished)return;openFinished=true;
+  showScene('intro');
+  introAutoTimer=later(enterPiano,6300);
+}
 
-function resetPiano(){pianoStep=0;playingSong=false;document.getElementById('piano').classList.remove('revealing');document.getElementById('birthdayReveal').classList.remove('show');document.getElementById('pianoHelp').textContent='Chạm đúng phím đang sáng — không cần vội nhé.';updatePianoUI();}
-function updatePianoUI(){document.getElementById('nextNote').textContent=pianoPhrase[pianoStep]?.replace(/[0-9]/g,'')||'✓';document.getElementById('stepCount').textContent=`${pianoStep} / ${pianoPhrase.length}`;document.getElementById('pianoProgress').style.width=`${pianoStep/pianoPhrase.length*100}%`;document.querySelectorAll('.key').forEach(k=>k.classList.toggle('target',!playingSong&&k.dataset.note===pianoPhrase[pianoStep]));}
-function tapKey(note,button){if(playingSong)return;initAudio();pianoTone(note,0,.5,.78);button.classList.add('pressed');later(()=>button.classList.remove('pressed'),160);if(note!==pianoPhrase[pianoStep]){document.getElementById('pianoHelp').textContent='Thử lại nhé — phím đang sáng là nốt tiếp theo.';return;}pianoStep++;document.getElementById('pianoHelp').textContent=pianoStep===12?'Bạn đã ghép được giai điệu rồi!':'Đúng rồi, thêm một nốt nữa thôi…';updatePianoUI();if(pianoStep===pianoPhrase.length)playBirthdaySong();}
-document.querySelectorAll('.key').forEach(k=>k.addEventListener('click',()=>tapKey(k.dataset.note,k)));
+let surprise3D=null;
+// Scene 2 plays by itself: gift rises and spins, lid pops, heart floats up, then the birthday melody begins.
+function resetPiano(){
+  try{ if(!surprise3D)initSurprise3D(); }catch(err){ console.warn('surprise 3D skipped:',err); surprise3D=null; }
+  playingSong=false;
+  document.getElementById('piano').classList.remove('revealing');
+  document.getElementById('birthdayReveal').classList.remove('show');
+  if(surprise3D)surprise3D.reset();
+}
 function confetti(){const box=document.getElementById('confetti');box.innerHTML='';for(let i=0;i<65;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.animationDelay=Math.random()*2.5+'s';p.style.animationDuration=(3+Math.random()*2)+'s';box.appendChild(p);}}
-function playBirthdaySong(){playingSong=true;bgmSet(.08,500);updatePianoUI();document.getElementById('piano').classList.add('revealing');document.getElementById('pianoHelp').textContent='Lắng nghe nhé… món quà này dành riêng cho Ly.';document.getElementById('birthdayReveal').classList.add('show');confetti();if(!audioCtx)initAudio();let totalMs=0;if(audioCtx){let t=.35;fullSong.forEach(([n,d],i)=>{pianoTone(n,t,d*.94,.92);if([0,6,12,19].includes(i)){const chordMap={0:['C4','E4','G4'],6:['G3','B4','D5'],12:['C4','E4','G4'],19:['C4','E4','G4']};softChord(chordMap[i],t,.8);}t+=d;if([5,11,18].includes(i))t+=.32;});totalMs=(t+1.6)*1000;}else{totalMs=9000;}later(()=>{showScene('garland');beginGarlandReveal();},totalMs);}
+
+// Blessing sticky-notes scene: notes appear one by one, big title pops, then the photo garland.
+let wishesRun=false,wishTitleTimer=null,wishAdvanceTimer=null;
+const WISHES=[
+  ["Chúc em mỗi ngày đều vui vẻ nha","p"],["Chúc em mỗi ngày đều có tâm trạng thật tốt","y"],
+  ["Chào tuổi mới ngập tràn niềm vui","b"],["Mong em luôn tươi sáng rực rỡ","m"],
+  ["Mong em luôn được yêu thương chở che","l"],["Hôm nay là ngày đặc biệt của em","p"],
+  ["Mọi ước mơ đều thành hiện thực","y"],["Mong em thật nhiều niềm vui mỗi ngày","b"],
+  ["Mong em luôn được mọi người thương mến","m"],["Sinh nhật vui vẻ, tuổi mới rực rỡ","l"],
+  ["Chúc em những điều ngọt ngào nhất lòng","p"],["Luôn xinh đẹp và rạng rỡ mỗi ngày","y"],
+  ["Ngày mới bình an, thêm nhiều niềm vui","b"],["Mong mọi điều tốt đẹp đều tìm đến em","m"],
+  ["Hôm nay em là ngôi sao rực rỡ nhất","l"],["Yêu em thật nhiều, chúc mừng sinh nhật","p"],
+  ["Chúc em mọi sự như ý, vui mỗi ngày","y"],["Một năm mới thật diệu kỳ và ngọt ngào","b"],
+  ["Mong em khỏe mạnh, hay ăn chóng lớn","m"],["Chúc tuổi mới đầy ắp tiếng cười","l"],
+  ["Mong em nhận thật nhiều món quà dễ thương","p"],["Từng tháng trôi qua đều thêm kỷ niệm đẹp","y"]
+];
+const WISH_POS=[[5,9],[21,5],[38,10],[57,6],[74,10],[89,8],[7,29],[25,27],[42,31],[62,27],[80,30],[93,28],[6,48],[21,58],[33,45],[68,45],[80,57],[92,48],[8,74],[28,78],[50,75],[72,77],[88,72]];
+function resetWishes(){
+  wishesRun=false;
+  if(wishTitleTimer){clearTimeout(wishTitleTimer);wishTitleTimer=null;}
+  if(wishAdvanceTimer){clearTimeout(wishAdvanceTimer);wishAdvanceTimer=null;}
+  const c=document.getElementById('wishCloud');if(c)c.innerHTML='';
+  const t=document.getElementById('wishTitle');if(t)t.classList.remove('show');
+}
+function buildWishes(){
+  const c=document.getElementById('wishCloud');c.innerHTML='';
+  WISHES.forEach((w,i)=>{
+    const pos=WISH_POS[i%WISH_POS.length];
+    const el=document.createElement('div');
+    el.className='wish-note c-'+w[1];
+    el.style.left=pos[0]+'%';el.style.top=pos[1]+'%';
+    el.style.setProperty('--r',(Math.random()*6-3).toFixed(1)+'deg');
+    el.style.setProperty('--d',(0.15+i*.16)+'s');
+    el.textContent=w[0];
+    c.appendChild(el);
+  });
+}
+function enterWishes(){
+  if(wishesRun)return;wishesRun=true;
+  buildWishes();showScene('wishes');
+  const title=document.getElementById('wishTitle');title.classList.remove('show');
+  wishTitleTimer=later(()=>title.classList.add('show'),2800);
+  wishAdvanceTimer=later(()=>{showScene('garland');beginGarlandReveal();},12200);
+}
+document.getElementById('wishNext').addEventListener('click',()=>{
+  if(wishAdvanceTimer){clearTimeout(wishAdvanceTimer);wishAdvanceTimer=null;}
+  showScene('garland');beginGarlandReveal();
+});
 
 let garlandRun=0;
 const wait=(ms)=>new Promise(resolve=>setTimeout(resolve,ms));
@@ -1375,7 +1455,7 @@ document.getElementById('replay').addEventListener('click',()=>{
   document.querySelectorAll('.hang-item').forEach(x=>x.classList.remove('lit','spotlit'));
   document.querySelectorAll('.hang-item').forEach(x=>x.classList.add('waiting'));
   document.getElementById('garlandWall').classList.remove('all-lit');document.getElementById('photoFocus').classList.remove('show');
-  document.getElementById('birthdayReveal').classList.remove('show');document.getElementById('finaleSparkles').classList.remove('burst');document.getElementById('cover').classList.remove('opened');showScene('intro');resetPiano();introAutoTimer=later(enterPiano,5600);
+  document.getElementById('birthdayReveal').classList.remove('show');document.getElementById('finaleSparkles').classList.remove('burst');openedOnce=true;openFinished=true;showScene('intro');resetPiano();resetWishes();introAutoTimer=later(enterPiano,5600);
 });
 buildGarland();
 // Memory-photo cake: all 16 photos baked onto three frosting tiers.
@@ -1402,6 +1482,343 @@ buildPhotoCake();
 // Áp PHOTO_BASE (ví dụ link GitHub) cho mọi thẻ ảnh tĩnh trong HTML, kèm dò hoa/thường đuôi file
 document.querySelectorAll('img[src*="anh_chi_Ly/"]').forEach(im=>{const m=(im.getAttribute('src')||'').match(/(\d+)\.(jpe?g)/i);const idx=m?Math.max(0,parseInt(m[1],10)-1):0;attachPhoto(im,idx);});
 buildSparkles();
+
+/* ============================================================
+   OPENING CINEMATIC 3D:
+   1) a flower blooms and fills the screen
+   2) petals scatter; a 3D padlock descends inside galaxy swirls
+   3) swirls gather into a golden key and unlock the padlock
+   4) light burst → hand over to the spinning record scene
+   ============================================================ */
+let open3D=null;
+function initOpening3D(){
+  const canvas=document.getElementById('openCanvas');
+  if(!window.THREE||!canvas||open3D)return;
+  const THREE=window.THREE;
+  const scene=new THREE.Scene();
+  scene.fog=new THREE.FogExp2(0x062019,.022);
+  const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,100);
+  camera.position.set(0,.6,8.8);camera.lookAt(0,.35,0);
+  const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.6));
+  renderer.setSize(innerWidth,innerHeight);
+  renderer.outputEncoding=THREE.sRGBEncoding;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
+  scene.add(new THREE.HemisphereLight(0xcff2e2,0x102a22,.6));
+  const keyLight=new THREE.DirectionalLight(0xffe3a6,1.35);keyLight.position.set(-4,7,5);scene.add(keyLight);
+  const rimLight=new THREE.DirectionalLight(0x46d6b6,1.2);rimLight.position.set(5,3,-6);scene.add(rimLight);
+  const fill=new THREE.PointLight(0xe6b968,1.5,18);fill.position.set(0,2,2);scene.add(fill);
+
+  let seed=202405;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+  // star field
+  const starN=900,sp=new Float32Array(starN*3),sc=new Float32Array(starN*3);
+  const palette=[[.96,.85,.55],[.42,.88,.72],[.72,.62,.95],[1,1,1]];
+  for(let i=0;i<starN;i++){const a=rand()*Math.PI*2,r=4+rand()*9,y=(rand()-.5)*6;
+    sp[i*3]=Math.cos(a)*r;sp[i*3+1]=y;sp[i*3+2]=Math.sin(a)*r;
+    const c=palette[(rand()*palette.length)|0];sc[i*3]=c[0];sc[i*3+1]=c[1];sc[i*3+2]=c[2];}
+  const starGeo=new THREE.BufferGeometry();
+  starGeo.setAttribute('position',new THREE.BufferAttribute(sp,3));
+  starGeo.setAttribute('color',new THREE.BufferAttribute(sc,3));
+  const stars=new THREE.Points(starGeo,new THREE.PointsMaterial({size:.05,vertexColors:true,transparent:true,opacity:.85,depthWrite:false,blending:THREE.AdditiveBlending}));
+  scene.add(stars);
+
+  // blooming flower: a full blossom facing the camera, petals open wide toward the screen
+  const flower=new THREE.Group();scene.add(flower);flower.position.y=.05;flower.scale.setScalar(1.25);
+  const petalGeo=new THREE.SphereGeometry(1,22,14);petalGeo.scale(.40,1.25,.16);
+  const petalSets=[];
+  [{n:10,dist:1.30,scale:1,tiltOpen:.04,fold:1.05,color:0xef7faa,emis:0x7a2740},
+   {n:6,dist:.74,scale:.66,tiltOpen:-.12,fold:.85,color:0xf8bcd4,emis:0x8a3550}].forEach((ring,ri)=>{
+    for(let i=0;i<ring.n;i++){
+      const holder=new THREE.Group();holder.rotation.z=i*Math.PI*2/ring.n+ri*.31;
+      const mat=new THREE.MeshStandardMaterial({color:ring.color,roughness:.48,metalness:.05,emissive:ring.emis,emissiveIntensity:.5,transparent:true,side:THREE.DoubleSide});
+      const m=new THREE.Mesh(petalGeo,mat);m.position.y=ring.dist;m.scale.setScalar(ring.scale);
+      holder.add(m);flower.add(holder);
+      petalSets.push({holder,m,mat,scale:ring.scale,tiltOpen:ring.tiltOpen,fold:ring.fold,dist:ring.dist});
+    }
+  });
+  const core=new THREE.Mesh(new THREE.SphereGeometry(.32,28,20),new THREE.MeshStandardMaterial({color:0xf7d477,metalness:.6,roughness:.3,emissive:0x8a5a12,emissiveIntensity:.7,transparent:true}));
+  core.position.z=.18;flower.add(core);
+  const pollen=new THREE.Group();pollen.position.z=.18;
+  for(let i=0;i<18;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.034,10,8),new THREE.MeshBasicMaterial({color:0xfff0b8,transparent:true}));const a=i*Math.PI*2/18;p.position.set(Math.cos(a)*.26,.16+Math.sin(i*2.2)*.05,0);pollen.add(p);}
+  flower.add(pollen);
+
+  // galaxy swirl particle disc + orbiting rings
+  const galaxy=new THREE.Group();scene.add(galaxy);galaxy.visible=false;
+  const gN=3*520,gpos=new Float32Array(gN*3),gcol=new Float32Array(gN*3);
+  const gColors=[new THREE.Color(0xffe6a6),new THREE.Color(0x7df0cf),new THREE.Color(0xcfaef8)];
+  let k=0;
+  for(let a=0;a<3;a++)for(let i=0;i<620;i++){const t=i/620,r=.55+t*3.3,ang=a*Math.PI*2/3+t*4.85;
+    gpos[k]=Math.cos(ang)*r;gpos[k+1]=(rand()-.5)*.5*(1-t*.5);gpos[k+2]=Math.sin(ang)*r;
+    const c=gColors[a];gcol[k]=Math.min(1,c.r*1.25);gcol[k+1]=Math.min(1,c.g*1.25);gcol[k+2]=Math.min(1,c.b*1.25);k+=3;}
+  const gGeo=new THREE.BufferGeometry();
+  gGeo.setAttribute('position',new THREE.BufferAttribute(gpos,3));
+  gGeo.setAttribute('color',new THREE.BufferAttribute(gcol,3));
+  const galaxyMat=new THREE.PointsMaterial({size:.14,vertexColors:true,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false});
+  const galaxyPts=new THREE.Points(gGeo,galaxyMat);galaxy.add(galaxyPts);galaxy.rotation.x=.42;
+  const gRings=[];
+  [[3.55,0xffe6a6],[3.98,0x7df0cf],[4.42,0xcfaef8]].forEach(([r,color],i)=>{
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(r,.03,8,180),new THREE.MeshBasicMaterial({color,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));
+    ring.rotation.x=(Math.PI/2+(i-1)*.14)-.42;ring.rotation.z=(i-1)*.22;galaxy.add(ring);gRings.push(ring);
+  });
+
+  // treasure padlock: octagonal polished-gold body, engraved rings, gem, rivets, smooth shackle, halo
+  const lock=new THREE.Group();scene.add(lock);lock.visible=false;lock.scale.setScalar(1.15);
+  const goldM=new THREE.MeshStandardMaterial({color:0xf0c877,metalness:.55,roughness:.28,emissive:0x6b4a14,emissiveIntensity:.55});
+  const goldLight=new THREE.MeshStandardMaterial({color:0xf9e3a6,metalness:.5,roughness:.22,emissive:0x8a6420,emissiveIntensity:.7});
+  const darkM=new THREE.MeshStandardMaterial({color:0x9a6f34,metalness:.6,roughness:.4,emissive:0x3a2708,emissiveIntensity:.4});
+  const body=new THREE.Mesh(new THREE.CylinderGeometry(.98,1.04,1.02,8,1),goldM);
+  body.rotation.x=Math.PI/2;body.rotation.z=Math.PI/8;lock.add(body);
+  const backRim=new THREE.Mesh(new THREE.TorusGeometry(.99,.05,12,8),goldLight);backRim.position.z=-.5;lock.add(backRim);
+  const plate=new THREE.Mesh(new THREE.CircleGeometry(.74,40),darkM);plate.position.z=.52;lock.add(plate);
+  const ringOuter=new THREE.Mesh(new THREE.TorusGeometry(.68,.022,10,64),goldLight);ringOuter.position.z=.7;lock.add(ringOuter);
+  const ringInner=new THREE.Mesh(new THREE.TorusGeometry(.30,.018,10,48),goldLight);ringInner.position.z=.7;lock.add(ringInner);
+  const gem=new THREE.Mesh(new THREE.SphereGeometry(.095,14,10),goldLight);gem.position.set(0,.52,.66);lock.add(gem);
+  const keyHole=new THREE.Mesh(new THREE.CylinderGeometry(.085,.085,.06,20),new THREE.MeshBasicMaterial({color:0x160e06}));keyHole.rotation.x=Math.PI/2;keyHole.position.set(0,-.06,.64);lock.add(keyHole);
+  const keySlot=new THREE.Mesh(new THREE.BoxGeometry(.06,.2,.04),new THREE.MeshBasicMaterial({color:0x160e06}));keySlot.position.set(0,-.24,.64);lock.add(keySlot);
+  for(let i=0;i<8;i++){const a=i*Math.PI/4+Math.PI/8;const r=new THREE.Mesh(new THREE.SphereGeometry(.045,10,8),goldLight);r.position.set(Math.cos(a)*.86,Math.sin(a)*.86,.5);lock.add(r);}
+  const hinge=new THREE.Group();hinge.position.set(.62,1.0,0);lock.add(hinge);
+  const shackle=new THREE.Group();hinge.add(shackle);
+  const arc=new THREE.Mesh(new THREE.TorusGeometry(.55,.13,18,48,Math.PI),goldLight);arc.position.set(-.62,.22,0);shackle.add(arc);
+  const legL=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.56,14),goldLight);legL.position.set(-1.17,-.28,0);shackle.add(legL);
+  const legR=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.56,14),goldLight);legR.position.set(0,-.28,0);shackle.add(legR);
+  const haloCanvas=document.createElement('canvas');haloCanvas.width=haloCanvas.height=128;const hc=haloCanvas.getContext('2d');
+  const hg=hc.createRadialGradient(64,64,4,64,64,64);hg.addColorStop(0,'rgba(255,224,150,.85)');hg.addColorStop(.4,'rgba(240,190,100,.26)');hg.addColorStop(1,'rgba(240,190,100,0)');
+  hc.fillStyle=hg;hc.fillRect(0,0,128,128);
+  const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(haloCanvas),transparent:true,opacity:.34,blending:THREE.AdditiveBlending,depthWrite:false}));
+  halo.scale.set(3.8,3.8,1);halo.position.z=-1.2;lock.add(halo);
+
+  // golden key assembled from the swirls
+  const key3D=new THREE.Group();scene.add(key3D);key3D.visible=false;
+  const keyM=new THREE.MeshStandardMaterial({color:0xf2d27c,metalness:.95,roughness:.18,emissive:0x6a4410,emissiveIntensity:.4,transparent:true});
+  const bow=new THREE.Mesh(new THREE.TorusGeometry(.2,.055,14,36),keyM);bow.position.x=-.42;key3D.add(bow);
+  const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,.62,14),keyM);shaft.rotation.z=Math.PI/2;shaft.position.x=.08;key3D.add(shaft);
+  [[.28,.1],[.43,.15]].forEach(([x,h])=>{const t=new THREE.Mesh(new THREE.BoxGeometry(.06,h,.1),keyM);t.position.set(x,-.05,0);key3D.add(t);});
+
+  // unlock light burst
+  const bN=240,bpos=new Float32Array(bN*3),bvel=[];
+  for(let i=0;i<bN;i++){const a=rand()*Math.PI*2,b2=(rand()-.5)*Math.PI,s=1.5+rand()*2.6;
+    bpos[i*3]=0;bpos[i*3+1]=0;bpos[i*3+2]=0;
+    bvel.push([Math.cos(a)*Math.cos(b2)*s,Math.sin(b2)*s*.85,Math.sin(a)*Math.cos(b2)*s]);}
+  const bGeo=new THREE.BufferGeometry();bGeo.setAttribute('position',new THREE.BufferAttribute(bpos,3));
+  const burst=new THREE.Points(bGeo,new THREE.PointsMaterial({color:0xffe6a8,size:.075,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));
+  burst.visible=false;scene.add(burst);
+
+  function resize(){const w=innerWidth,h=innerHeight;camera.aspect=w/h;camera.fov=w/h<.8?52:42;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.6));renderer.setSize(w,h);}
+  addEventListener('resize',resize,{passive:true});resize();
+
+  const clamp01=v=>Math.max(0,Math.min(1,v));
+  const easeOut=t=>1-Math.pow(1-t,3);
+  const easeIO=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  const elastic=t=>t<=0?0:t>=1?1:Math.pow(2,-10*t)*Math.sin((t*10-.75)*(2*Math.PI/3))+1;
+  const lerp=(a,b,t)=>a+(b-a)*t;
+
+  let start=0,finished=false,cinemaOn=false;
+  function pose(t){
+    stars.rotation.y=t*.02;
+    galaxy.rotation.y=t*.22;
+    gRings.forEach((r,i)=>{r.rotation.z=t*(i%2?-.3:.36);});
+    if(t<3.0){
+      const p=easeOut(clamp01((t-.35)/2.55));
+      const sc=Math.max(.02,elastic(clamp01((t-.3)/2.7)));
+      flower.visible=true;galaxy.visible=false;lock.visible=false;key3D.visible=false;
+      galaxyMat.opacity=0;gRings.forEach(r=>r.material.opacity=0);
+      flower.position.y=lerp(-2.2,.05,easeOut(clamp01(t/1.1)));
+      flower.rotation.z=t*.12;
+      petalSets.forEach(ps=>{
+        ps.holder.scale.setScalar(sc);
+        ps.m.rotation.x=lerp(ps.fold,ps.tiltOpen,p);
+        ps.mat.opacity=clamp01(p*1.4);
+      });
+      core.scale.setScalar(.4+.6*sc);core.material.opacity=clamp01(p*1.5);
+      pollen.children.forEach(pm=>pm.material.opacity=clamp01(p*1.5));
+    }else if(t<3.95){
+      const q=easeIO(clamp01((t-3.0)/.95));
+      if(!bgmStarted){bgmStarted=true;bgmSet(.5,1600);}
+      flower.visible=true;
+      petalSets.forEach(ps=>{ps.m.position.y=ps.dist*(1+q*.9);ps.mat.opacity=1-q;ps.holder.scale.setScalar(1+q*.5);});
+      core.material.opacity=1-q;pollen.children.forEach(pm=>pm.material.opacity=1-q);
+      flower.rotation.z=t*.6;
+      if(q>=1)flower.visible=false;
+      lock.visible=true;lock.position.y=lerp(4.4,0,q);lock.rotation.y=t*.4;
+      galaxy.visible=true;galaxyMat.opacity=lerp(0,.95,easeOut(q*.8));
+      gRings.forEach(r=>r.material.opacity=lerp(0,.62,q*.8));
+      key3D.visible=false;
+    }else if(t<4.95){
+      galaxy.visible=true;lock.visible=true;key3D.visible=false;
+      galaxyMat.opacity=.95;gRings.forEach(r=>r.material.opacity=.62);
+      lock.position.y=Math.sin(t*1.4)*.08;lock.rotation.y=Math.sin(t*.7)*.3;
+    }else if(t<5.55){
+      const q=easeIO(clamp01((t-4.95)/.6));
+      galaxyMat.opacity=.95*(1-q);gRings.forEach(r=>r.material.opacity=.62*(1-q));
+      lock.position.y=Math.sin(t*1.4)*.06;lock.rotation.y=Math.sin(t*.7)*.3;
+      key3D.visible=true;key3D.position.set(1.35,.22,0);key3D.rotation.y=-.7;
+      key3D.scale.setScalar(Math.max(.02,q));keyM.opacity=q;
+    }else if(t<6.1){
+      const q=easeIO(clamp01((t-5.55)/.55));
+      key3D.visible=true;
+      key3D.position.set(lerp(1.35,0,q),lerp(.22,-.22,q),lerp(0,.66,q));
+      key3D.rotation.y=lerp(-.7,0,q);key3D.rotation.z=lerp(.4,0,q);
+      key3D.scale.setScalar(1);keyM.opacity=1;
+      galaxyMat.opacity=0;gRings.forEach(r=>r.material.opacity=0);
+    }else if(t<6.55){
+      const q=easeIO(clamp01((t-6.1)/.45));
+      hinge.rotation.z=lerp(0,-.9,q);
+      goldM.emissiveIntensity=lerp(.25,1.1,q);
+      key3D.visible=q<.6;key3D.position.set(0,-.26,.66);
+      if(t>6.32){burst.visible=true;const bp=bGeo.attributes.position.array;
+        for(let i=0;i<bN;i++){const v=bvel[i];bp[i*3]+=v[0]*.016;bp[i*3+1]+=v[1]*.016;bp[i*3+2]+=v[2]*.016;}
+        bGeo.attributes.position.needsUpdate=true;burst.material.opacity=clamp01((t-6.32)/.2);}
+    }else{
+      burst.material.opacity=Math.max(0,1-(t-6.55)/.5);
+      lock.position.y=Math.sin(t*1.4)*.05;goldM.emissiveIntensity=.9;
+    }
+  }
+
+  function frame(now){
+    requestAnimationFrame(frame);
+    if(!document.getElementById('opening').classList.contains('active'))return;
+    if(!cinemaOn)return;
+    if(!start)start=now;
+    const t=(now-start)/1000;
+    pose(t);
+    renderer.render(scene,camera);
+    if(t>7.15&&!finished){finished=true;const f=document.getElementById('openFlash');if(f)f.classList.add('on');setTimeout(finishOpening,420);}
+  }
+  open3D={renderer,scene,begin:()=>{cinemaOn=true;}};
+  window.__open3D=open3D;
+  requestAnimationFrame(frame);
+}
+function runOpeningCinematic(){
+  try{ if(window.THREE)initOpening3D(); }catch(err){ console.warn('opening 3D skipped:',err); open3D=null; }
+  if(open3D)open3D.begin();else setTimeout(finishOpening,1400);
+}
+
+/* ============================================================
+   SCENE 2 — AUTOMATIC 3D SURPRISE (no tapping):
+   a gift box rises and spins, the lid pops open, a golden heart
+   floats up among balloons and sparkles; the birthday melody
+   starts and the photo garland flies in.
+   ============================================================ */
+function initSurprise3D(){
+  const canvas=document.getElementById('gameCanvas');
+  if(!window.THREE||!canvas||surprise3D)return;
+  const THREE=window.THREE;
+  const narrow=innerWidth/innerHeight<.8;
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(narrow?46:40,innerWidth/innerHeight,.1,60);
+  camera.position.set(0,.5,narrow?9.2:7.4);camera.lookAt(0,.25,0);
+  const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.6));
+  renderer.setSize(innerWidth,innerHeight);
+  scene.add(new THREE.AmbientLight(0xfff0e2,.72));
+  const key=new THREE.DirectionalLight(0xffe0a8,1.35);key.position.set(3,6,5);scene.add(key);
+  const rim=new THREE.DirectionalLight(0x86d8bd,1.0);rim.position.set(-4,2,-4);scene.add(rim);
+  const glow=new THREE.PointLight(0xf2a7c4,1.2,12);glow.position.set(0,1.4,2.5);scene.add(glow);
+
+  // gift box with ribbon and bow
+  const gift=new THREE.Group();scene.add(gift);
+  const boxMat=new THREE.MeshStandardMaterial({color:0xe88aa8,roughness:.42,metalness:.08,emissive:0x4a1f30,emissiveIntensity:.28});
+  const box=new THREE.Mesh(new THREE.BoxGeometry(1.5,1.15,1.5),boxMat);gift.add(box);
+  const lid=new THREE.Mesh(new THREE.BoxGeometry(1.74,.28,1.74),new THREE.MeshStandardMaterial({color:0xf6b8cf,roughness:.38,metalness:.08,emissive:0x4a1f30,emissiveIntensity:.3}));
+  lid.position.y=.72;gift.add(lid);
+  const ribbon=new THREE.MeshStandardMaterial({color:0xf2d27c,metalness:.85,roughness:.24,emissive:0x6a4410,emissiveIntensity:.35});
+  gift.add(new THREE.Mesh(new THREE.BoxGeometry(1.56,1.18,.3),ribbon));
+  gift.add(new THREE.Mesh(new THREE.BoxGeometry(.3,1.18,1.56),ribbon));
+  const rl1=new THREE.Mesh(new THREE.BoxGeometry(1.8,.07,.34),ribbon);rl1.position.y=.87;gift.add(rl1);
+  const rl2=new THREE.Mesh(new THREE.BoxGeometry(.34,.07,1.8),ribbon);rl2.position.y=.87;gift.add(rl2);
+  const knot=new THREE.Mesh(new THREE.SphereGeometry(.15,16,12),ribbon);knot.position.y=1.02;gift.add(knot);
+  const bowL=new THREE.Mesh(new THREE.TorusGeometry(.13,.045,10,24,Math.PI*1.2),ribbon);bowL.position.set(-.16,1,.02);bowL.rotation.z=.6;gift.add(bowL);
+  const bowR=bowL.clone();bowR.position.x=.16;bowR.rotation.z=-.6;gift.add(bowR);
+  gift.position.y=-2.3;
+
+  // golden heart revealed from the box
+  const hs=new THREE.Shape();
+  hs.moveTo(0,.28);
+  hs.bezierCurveTo(0,.08,-.36,.06,-.36,-.16);
+  hs.bezierCurveTo(-.36,-.44,0,-.56,0,-.8);
+  hs.bezierCurveTo(0,-.56,.36,-.44,.36,-.16);
+  hs.bezierCurveTo(.36,.06,0,.08,0,.28);
+  const heartGeo=new THREE.ExtrudeGeometry(hs,{depth:.2,bevelEnabled:true,bevelThickness:.07,bevelSize:.07,bevelSegments:3});
+  heartGeo.center();
+  const heart=new THREE.Mesh(heartGeo,new THREE.MeshStandardMaterial({color:0xf47ba6,metalness:.35,roughness:.28,emissive:0x8a2f55,emissiveIntensity:.6}));
+  heart.scale.setScalar(1.2);heart.visible=false;scene.add(heart);
+
+  // balloons drifting beside the gift
+  const balloons=[];
+  [0xf2a7c4,0xf7d488,0x8fd8c2,0xb9a5f0,0xf6c18a].forEach((c,i)=>{
+    const g=new THREE.Group();
+    const b=new THREE.Mesh(new THREE.SphereGeometry(.34,20,16),new THREE.MeshStandardMaterial({color:c,roughness:.42,metalness:.05,emissive:c,emissiveIntensity:.06}));
+    b.scale.y=1.12;g.add(b);
+    const str=new THREE.Mesh(new THREE.CylinderGeometry(.008,.008,.95,6),new THREE.MeshBasicMaterial({color:0xd8c6a0}));
+    str.position.y=-.66;g.add(str);
+    const x=[-1.95,1.95,-1.35,1.35,0][i],y=[1.7,1.95,1.35,1.55,2.25][i],z=(i%2?-.35:.25);
+    g.position.set(x,y,z);scene.add(g);balloons.push({g,baseY:y,ph:i*1.37});
+  });
+
+  // rising sparkles
+  const sN=200,sp=new Float32Array(sN*3);
+  for(let i=0;i<sN;i++){sp[i*3]=(Math.random()-.5)*6.4;sp[i*3+1]=-1.6+Math.random()*4.4;sp[i*3+2]=(Math.random()-.5)*2.6;}
+  const spGeo=new THREE.BufferGeometry();spGeo.setAttribute('position',new THREE.BufferAttribute(sp,3));
+  const sparks=new THREE.Points(spGeo,new THREE.PointsMaterial({color:0xffe6a8,size:.06,transparent:true,opacity:.75,blending:THREE.AdditiveBlending,depthWrite:false}));
+  scene.add(sparks);
+
+  // opening burst
+  const bN=170,bp=new Float32Array(bN*3),bv=[];
+  for(let i=0;i<bN;i++){const a=Math.random()*Math.PI*2,e=(Math.random()-.5)*Math.PI,sp=1.4+Math.random()*2.4;
+    bv.push([Math.cos(a)*Math.cos(e)*sp,Math.sin(e)*sp*.9+.6,Math.sin(a)*Math.cos(e)*sp]);}
+  const bGeo=new THREE.BufferGeometry();bGeo.setAttribute('position',new THREE.BufferAttribute(bp,3));
+  const burst=new THREE.Points(bGeo,new THREE.PointsMaterial({color:0xffd98a,size:.075,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));
+  burst.visible=false;scene.add(burst);
+
+  function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.6));renderer.setSize(innerWidth,innerHeight);}
+  addEventListener('resize',resize,{passive:true});
+
+  const clamp01=v=>Math.max(0,Math.min(1,v));
+  const easeOut=t=>1-Math.pow(1-t,3);
+  const easeIO=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  const lerp=(a,b,t)=>a+(b-a)*t;
+  let start=0,songStarted=false;
+  function reset(){
+    start=0;songStarted=false;
+    gift.position.y=-2.3;gift.rotation.set(0,0,0);
+    lid.position.y=.72;lid.rotation.set(0,0,0);
+    heart.visible=false;heart.scale.setScalar(1.2);
+    burst.visible=false;burst.material.opacity=0;
+    const p=bGeo.attributes.position.array;for(let i=0;i<bN*3;i++)p[i]=0;bGeo.attributes.position.needsUpdate=true;
+  }
+  function pose(t){
+    balloons.forEach(b=>{b.g.position.y=b.baseY+Math.sin(t*1.2+b.ph)*.13;b.g.rotation.z=Math.sin(t*.9+b.ph)*.08;});
+    sparks.rotation.y=t*.15;
+    if(t<1.5){
+      const q=easeIO(clamp01(t/1.5));
+      gift.position.y=lerp(-2.3,0,q);gift.rotation.y=t*.6;
+    }else if(t<3.7){
+      gift.position.y=Math.sin(t*1.4)*.07;gift.rotation.y=t*.55;
+    }else if(t<4.5){
+      const q=easeIO(clamp01((t-3.7)/.8));
+      gift.position.y=Math.sin(t*1.4)*.07;gift.rotation.y=t*.55;
+      lid.position.y=lerp(.72,1.7,q);lid.rotation.z=lerp(0,.35,q);lid.rotation.x=lerp(0,-.18,q);
+      heart.visible=q>.3;heart.position.set(0,lerp(.4,1.55,q),.2);heart.scale.setScalar(1.2*Math.max(.05,q));
+      if(t>3.85){burst.visible=true;const p=bGeo.attributes.position.array;
+        for(let i=0;i<bN;i++){const v=bv[i];p[i*3]+=v[0]*.02;p[i*3+1]+=v[1]*.02;p[i*3+2]+=v[2]*.02;}
+        bGeo.attributes.position.needsUpdate=true;burst.material.opacity=clamp01(1-(t-3.85)/.9);}
+    }else{
+      gift.position.y=Math.sin(t*1.4)*.07;gift.rotation.y=t*.55;
+      heart.visible=true;heart.position.y=1.55+Math.sin(t*1.6)*.16;heart.rotation.y=t*.9;
+      heart.scale.setScalar(1.2*(1+.06*Math.sin(t*3.2)));
+      burst.material.opacity=0;
+    }
+  }
+  function frame(now){
+    requestAnimationFrame(frame);
+    if(!document.getElementById('piano').classList.contains('active'))return;
+    if(!start)start=now;const t=(now-start)/1000;
+    pose(t);renderer.render(scene,camera);
+    if(t>4.4&&!songStarted){songStarted=true;enterWishes();}
+  }
+  surprise3D={renderer,scene,reset};
+  requestAnimationFrame(frame);
+}
 
 // Three.js scene: procedural bronze texture, floating drum, orbital light rings, tonearm and metallic notes.
 function makeDongSonTexture(){
@@ -1486,7 +1903,9 @@ function initDongSon3D(){
     const start=performance.now();
     function resize(){const w=window.innerWidth,h=window.innerHeight;camera.aspect=w/h;camera.fov=w/h<1?43:34;camera.position.set(0,w/h<1?12.7:9.5,w/h<1?13.8:11.4);camera.lookAt(0,.25,0);camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7));renderer.setSize(w,h);}
     window.addEventListener('resize',resize,{passive:true});resize();
-    function frame(now){const cycle=((now-start)%9300)/9300,phase=cycle*Math.PI*2;
+    function frame(now){
+      if(!document.getElementById('intro').classList.contains('active')){requestAnimationFrame(frame);return;}
+      const cycle=((now-start)%9300)/9300,phase=cycle*Math.PI*2;
       drum.rotation.y=phase;drum.rotation.z=Math.sin(phase)*.012;drum.position.y=.08+Math.sin(phase)*.045;
       haloGroups.forEach((h,i)=>{h.g.rotation.y=(i%2?1:-1)*phase*h.speed;h.bead.position.set(h.radius*Math.cos(phase*h.speed),0,h.radius*Math.sin(phase*h.speed));});
       notes.forEach((n,i)=>{const a=n.phase+phase*n.speed;n.obj.position.set(Math.cos(a)*n.radius,.5+Math.sin(a*2+i)*.65,Math.sin(a)*n.zr);n.obj.rotation.y=-a*(i%2?1:2);n.obj.rotation.z=Math.sin(a*2+i)*.22;});
