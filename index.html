@@ -5,7 +5,7 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&display=swap');
 :root{--deep:#071d1a;--forest:#0d352d;--jade:#24614e;--mint:#bfd7bd;--cream:#fff6df;--paper:#fbf1d8;--gold:#d6b36c;--gold2:#f5dfaa;--ink:#264c3d;--muted:#71816d;--ease:cubic-bezier(.2,.8,.2,1)}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{font-family:'DM Sans',Arial,sans-serif;background:var(--deep);color:var(--cream)}button{font:inherit}button:focus-visible{outline:3px solid #e8c97f;outline-offset:4px}.scene{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .8s ease,visibility .8s ease}.scene.active{opacity:1;visibility:visible;pointer-events:auto}.eyebrow{font-size:10px;letter-spacing:.32em;text-transform:uppercase}.serif{font-family:'Playfair Display',Georgia,serif}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{font-family:'DM Sans',Arial,sans-serif;background:var(--deep);color:var(--cream)}button{font:inherit}button:focus-visible{outline:3px solid #e8c97f;outline-offset:4px}.scene{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;opacity:0;visibility:hidden;pointer-events:none;transition:opacity 1.05s cubic-bezier(.22,.72,.24,1),visibility 1.05s linear}.scene.active{opacity:1;visibility:visible;pointer-events:auto}.eyebrow{font-size:10px;letter-spacing:.32em;text-transform:uppercase}.serif{font-family:'Playfair Display',Georgia,serif}
 /* INTRO: an original CSS/SVG turntable illustration — no embedded video */
 #intro{background:radial-gradient(ellipse at 50% 48%,#1c5949 0,#0d382f 42%,#061d1a 100%);padding:3vh 4vw}
 #intro:before{content:"";position:absolute;inset:-20%;background:radial-gradient(circle at 12% 17%,#f1d99c20 0 1px,transparent 2px),radial-gradient(circle at 81% 29%,#f1d99c25 0 1px,transparent 2px),radial-gradient(circle at 53% 84%,#f1d99c20 0 1px,transparent 2px);background-size:130px 130px,175px 175px,95px 95px;animation:drift 40s linear infinite}
@@ -519,7 +519,7 @@
 .bday-confetti i:nth-child(6n){background:#e9b7c0}
 
 /* ---------- Global smoothness ---------- */
-.scene{transition:opacity .85s ease,visibility .85s ease}
+.scene{transition:opacity 1.05s cubic-bezier(.22,.72,.24,1),visibility 1.05s linear}
 .hang-item,.photo-paper,.bulb,.focus-card{will-change:transform,opacity}
 
 @media(max-width:650px){
@@ -873,34 +873,39 @@
 #wishes{background:linear-gradient(160deg,#ffe6f0 0%,#ffd8e8 34%,#fdeedd 72%,#f6e2c6 100%);color:#6b4157;overflow:hidden}
 .wish-bg{position:absolute;inset:0;opacity:.55;pointer-events:none;
   background-image:radial-gradient(circle at 12% 18%,#ffffff 0 2px,transparent 3px),radial-gradient(circle at 78% 12%,#ffffff 0 2px,transparent 3px),radial-gradient(circle at 26% 66%,#ffffff 0 2px,transparent 3px),radial-gradient(circle at 88% 58%,#ffffff 0 2px,transparent 3px),radial-gradient(circle at 48% 88%,#ffffff 0 2px,transparent 3px)}
-.wish-cloud{position:absolute;inset:0;z-index:2}
-.wish-note{position:absolute;width:min(196px,25vw,190px);padding:14px 15px 15px 24px;border-radius:12px;
-  box-shadow:0 10px 22px rgba(150,90,120,.20);font:500 clamp(11px,1.15vw,14px)/1.45 'Playfair Display',Georgia,serif;color:#5c4658;
-  opacity:0;transform:translateY(26px) rotate(var(--r,0deg)) scale(.85);
-  animation:wishPop .62s cubic-bezier(.18,.9,.24,1) forwards;animation-delay:var(--d,0s)}
-.wish-note:before{content:"♡";position:absolute;top:8px;left:10px;font-size:12px;opacity:.5}
-.wish-note.c-p{background:#ffd9e7}.wish-note.c-y{background:#fff3b8}.wish-note.c-m{background:#d9f3e2}.wish-note.c-l{background:#e4ddff}.wish-note.c-b{background:#d9ecff}
-@keyframes wishPop{to{opacity:1;transform:translateY(0) rotate(var(--r,0deg)) scale(1)}}
-.wish-title{position:absolute;left:50%;top:50%;transform:translate(-50%,-44%) scale(.8);z-index:6;text-align:center;opacity:0;pointer-events:none;width:min(860px,92vw);padding:24px 34px 22px;border-radius:26px;background:rgba(255,250,252,.72);border:1px solid rgba(255,255,255,.75);backdrop-filter:blur(3px);box-shadow:0 18px 44px rgba(200,130,165,.24);
-  transition:opacity .8s ease,transform .9s cubic-bezier(.18,.9,.24,1)}
+.wish-cloud{position:absolute;inset:0;z-index:2;pointer-events:none}
+.wish-note{position:absolute;width:min(152px,19vw,158px);padding:9px 11px 11px 18px;border-radius:9px;
+  box-shadow:0 7px 16px rgba(150,90,120,.18);font:500 clamp(9.5px,.98vw,12.5px)/1.38 'Playfair Display',Georgia,serif;color:#5c4658;
+  opacity:0;pointer-events:none;will-change:transform,opacity;
+  animation:wishPop .5s cubic-bezier(.18,.9,.24,1) var(--d,0s) both,wishBob 5.2s ease-in-out calc(var(--d,0s) + .55s) infinite}
+.wish-note:before{content:"♡";position:absolute;top:6px;left:8px;font-size:10px;opacity:.5}
+.wish-note:after{content:"";position:absolute;top:-5px;left:50%;width:44%;height:11px;transform:translateX(-50%) rotate(-3deg);background:rgba(255,255,255,.55)}
+.wish-note.c-p{background:rgba(255,209,228,.92)}.wish-note.c-y{background:rgba(255,243,176,.92)}.wish-note.c-m{background:rgba(205,240,222,.92)}.wish-note.c-l{background:rgba(224,218,252,.92)}.wish-note.c-b{background:rgba(205,229,252,.92)}
+@keyframes wishPop{0%{opacity:0;transform:translateY(16px) rotate(calc(var(--r,0deg) - 8deg)) scale(.55)}55%{opacity:.95}100%{opacity:.86;transform:translateY(0) rotate(var(--r,0deg)) scale(1)}}
+@keyframes wishBob{0%,100%{translate:0 0}50%{translate:0 -7px}}
+.wish-title{position:absolute;left:50%;top:50%;transform:translate(-50%,72%) scale(.82);z-index:10;text-align:center;opacity:0;pointer-events:none;width:min(880px,92vw);padding:26px 36px 24px;border-radius:26px;background:rgba(255,250,252,.92);border:1px solid rgba(255,255,255,.82);backdrop-filter:blur(6px);box-shadow:0 22px 60px rgba(190,110,150,.32);
+  transition:opacity .9s ease,transform 1.05s cubic-bezier(.18,.86,.24,1)}
 .wish-title.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .wish-title .eyebrow{color:#b06a86;letter-spacing:.24em;font-size:clamp(10px,1vw,13px);font-weight:600}
-.wish-title h2{font:italic 700 clamp(30px,5vw,58px)/1.14 'Playfair Display',Georgia,serif;color:#c05f86;
-  text-shadow:0 2px 0 rgba(255,255,255,.7);margin:8px 0 6px}
-.wish-title p{font:italic clamp(12px,1.3vw,16px) 'Playfair Display',Georgia,serif;color:#8a5a70;margin:0}
-.wish-next{position:absolute;left:50%;bottom:3.5%;transform:translateX(-50%);z-index:7;opacity:0;pointer-events:none;transition:opacity .5s}
-#wishes.active .wish-next{opacity:1;pointer-events:auto}
-#wishes.active .wish-next:hover{transform:translate(-50%,-3px)}
-@media(max-width:650px){.wish-note{width:34vw;padding:10px 10px 11px 18px;font-size:10px}.wish-title h2{font-size:28px}}
+.wish-title h2{font:italic 700 clamp(32px,5.2vw,60px)/1.12 'Playfair Display',Georgia,serif;color:#c05f86;text-shadow:0 2px 0 rgba(255,255,255,.75);margin:8px 0 8px}
+.wish-title p{font:italic clamp(13px,1.4vw,17px) 'Playfair Display',Georgia,serif;color:#8a5a70;margin:0}
+.wish-next{display:none!important}
+@media(max-width:650px){.wish-note{width:26vw;padding:7px 8px 8px 14px;font-size:9.5px}.wish-title{padding:18px 18px 16px}.wish-title h2{font-size:27px}}
 /* Trạng thái nhạc nền thiếu file + nút phát lại */
 .bgm-status{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);max-width:min(92vw,540px);padding:12px 18px;border-radius:14px;background:rgba(38,24,14,.9);color:#ffe8bd;border:1px solid rgba(233,206,140,.45);font-size:13px;line-height:1.55;box-shadow:0 12px 32px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:all .35s ease;z-index:9999;text-align:center}
 .bgm-status.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
 .bgm-replay{position:fixed;right:18px;bottom:18px;z-index:9998;width:46px;height:46px;border-radius:50%;border:1px solid rgba(233,206,140,.55);background:rgba(38,24,14,.72);color:#f2d48f;font-size:19px;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.35)}
 .bgm-replay:hover{background:rgba(74,48,24,.88)}
+/* Lớp sáng ấm ngắn khi đổi cảnh: hai cảnh chìm trong cùng một tông ánh sáng nên bớt rời rạc */
+#sceneVeil{position:fixed;inset:0;z-index:55;pointer-events:none;opacity:0;
+  background:radial-gradient(ellipse at 50% 46%,#fbeecb 0%,#efd9a8 52%,#c8a267 100%);
+  transition:opacity .5s ease}
+#sceneVeil.on{opacity:.46}
 </style>
 <link rel="icon" type="image/png" href="https://sf16-sg.tiktokcdn.com/obj/eden-sg/ulogpquha/favicon.png" data-html-page-server-default-icon="true">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script></head>
 <body>
+<div id="sceneVeil" aria-hidden="true"></div>
 <!-- SCENE 1: animated Dong Son bronze drum music installation; no video, no title or controls -->
 <!-- SCENE 0: 3D opening — flower blooms full screen → galaxy padlock → golden key unlocks it -->
 <section id="opening" class="scene active" aria-label="Mở màn 3D">
@@ -1170,17 +1175,39 @@ const freq={G3:196,A3:220,C4:261.63,E4:329.63,G4:392,A4:440,B4:493.88,C5:523.25,
 const scenes=['opening','intro','piano','wishes','garland','finale','birthday'].map(x=>document.getElementById(x));
 let audioCtx=null,masterGain=null,playingSong=false;
 const bgm=document.getElementById('bgmMain');
-const bgmVol={opening:0,intro:.5,piano:.15,wishes:.32,garland:.34,finale:.26,birthday:.22};
+if(bgm){bgm.loop=true;}
+const bgmVol={opening:.1,intro:.5,piano:.16,wishes:.32,garland:.34,finale:.26,birthday:.22};
 // Dò vài vị trí/tên thư mục thường gặp nếu file nhạc chưa đặt đúng chỗ
 const bgmSrcs=['./audio/nhac.mp3','./audio/thanh-xuan-da-lad.mp3','./Audio/thanh-xuan-da-lad.mp3','./thanh-xuan-da-lad.mp3'];
-let bgmTry=0,bgmMissing=false;
+let bgmTry=0,bgmMissing=false,bgmStarted=false,bgmRamp=null;
 function bgmToast(show,msg){let t=document.getElementById('bgmStatus');if(!t){t=document.createElement('div');t.id='bgmStatus';t.className='bgm-status';document.body.appendChild(t);}t.textContent=msg||'';t.classList.toggle('show',!!show);}
-function bgmNextSource(){bgmTry++;if(bgmTry<bgmSrcs.length){bgm.src=bgmSrcs[bgmTry];bgm.load();}else{bgmMissing=true;if(location.protocol==='file:'){bgmToast(true,'Chưa tìm thấy nhạc nền: hãy đặt file nhạc (nhac.mp3) trong thư mục audio/ cùng chỗ file HTML, rồi tải lại trang.');}}}
-if(bgm){bgm.addEventListener('error',bgmNextSource);bgm.addEventListener('loadeddata',()=>{bgmMissing=false;bgmToast(false);});}
-function bgmSet(v,ms=650){if(!bgm)return;if(v>0){try{bgm.load();const p=bgm.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}}const from=bgm.volume||0,steps=Math.max(1,Math.round(ms/120));let i=0;const id=setInterval(()=>{i++;bgm.volume=+(from+(v-from)*i/steps).toFixed(3);if(i>=steps){clearInterval(id);if(v===0)bgm.pause();}},120);}
-function showScene(id){scenes.forEach(s=>s.classList.toggle('active',s.id===id));const v=bgmVol[id];if(typeof v==='number')bgmSet(v,700);}
+// Phát nhạc ĐÚNG MỘT LẦN rồi giữ nguyên vòng lặp: không gọi load()/pause() khi đổi cảnh để nhạc không bị đứt, lặp lại từ đầu.
+function ensureBgm(){
+  if(!bgm||bgmMissing)return;
+  if(bgmStarted&&!bgm.paused)return;
+  bgmStarted=true;
+  try{const p=bgm.play();if(p&&p.catch)p.catch(()=>{bgmStarted=false;});}catch(e){bgmStarted=false;}
+}
+function bgmNextSource(){bgmTry++;if(bgmTry<bgmSrcs.length){bgm.src=bgmSrcs[bgmTry];bgm.load();ensureBgm();}else{bgmMissing=true;if(location.protocol==='file:'){bgmToast(true,'Chưa tìm thấy nhạc nền: hãy đặt file nhạc (nhac.mp3) trong thư mục audio/ cùng chỗ file HTML, rồi tải lại trang.');}}}
+if(bgm){bgm.addEventListener('error',bgmNextSource);bgm.addEventListener('loadeddata',()=>{bgmMissing=false;bgmToast(false);ensureBgm();});}
+function bgmSet(v,ms=900){
+  if(!bgm)return;
+  ensureBgm();
+  const target=Math.max(v,.06); // sàn âm lượng nhỏ: nhạc không bao giờ bị tắt hẳn giữa chừng
+  if(bgmRamp)clearInterval(bgmRamp);
+  const from=bgm.volume||0,steps=Math.max(1,Math.round(ms/110));let i=0;
+  bgmRamp=setInterval(()=>{i++;bgm.volume=+(from+(target-from)*i/steps).toFixed(3);if(i>=steps){clearInterval(bgmRamp);bgmRamp=null;}},110);
+}
+let sceneVeil=null,veilTimer=null;
+function showScene(id){
+  scenes.forEach(s=>s.classList.toggle('active',s.id===id));
+  if(!sceneVeil)sceneVeil=document.getElementById('sceneVeil');
+  if(sceneVeil){sceneVeil.classList.add('on');if(veilTimer)clearTimeout(veilTimer);veilTimer=setTimeout(()=>sceneVeil.classList.remove('on'),540);}
+  const v=bgmVol[id];if(typeof v==='number')bgmSet(v,900);
+}
 // Nút nhỏ phát lại nhạc nền bất cứ lúc nào
-(function(){const b=document.createElement('button');b.className='bgm-replay';b.title='Phát lại nhạc nền';b.textContent='♪';b.addEventListener('click',()=>{if(!bgm)return;bgm.load();const p=bgm.play();if(p&&p.catch)p.catch(()=>{});bgmSet(.45,600);});document.body.appendChild(b);})();
+(function(){const b=document.createElement('button');b.className='bgm-replay';b.title='Phát lại nhạc nền';b.textContent='♪';b.addEventListener('click',()=>{ensureBgm();bgmSet(.45,600);});document.body.appendChild(b);})();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)ensureBgm();});
 function later(fn,ms){return setTimeout(fn,ms)}
 function initAudio(){const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return false;if(!audioCtx){audioCtx=new Ctx();masterGain=audioCtx.createGain();masterGain.gain.value=.92;masterGain.connect(audioCtx.destination);}if(audioCtx.state==='suspended')audioCtx.resume();return true;}
 // Additive, short-decay partials create a warm piano-like tone without any external audio file.
@@ -1213,11 +1240,12 @@ function enterPiano(){
 }
 // First touch unlocks audio; the 3D opening cinematic then runs by itself.
 // Nhạc nền (audio/nhac.mp3) chỉ bắt đầu sau khi hoa nở xong.
-let openedOnce=false,openFinished=false,bgmStarted=false;
+let openedOnce=false,openFinished=false;
 document.getElementById('opening').addEventListener('pointerdown',startOpeningOnce,{passive:true});
 function startOpeningOnce(){
   if(openedOnce)return;openedOnce=true;
   initAudio();
+  ensureBgm();
   const hint=document.getElementById('openHint');if(hint)hint.classList.add('gone');
   runOpeningCinematic();
 }
@@ -1238,22 +1266,26 @@ function resetPiano(){
 }
 function confetti(){const box=document.getElementById('confetti');box.innerHTML='';for(let i=0;i<65;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.animationDelay=Math.random()*2.5+'s';p.style.animationDuration=(3+Math.random()*2)+'s';box.appendChild(p);}}
 
-// Blessing sticky-notes scene: notes appear one by one, big title pops, then the photo garland.
+// Blessing sticky-notes scene: a few soft notes along the edges, big title pops first, then the photo garland runs by itself.
 let wishesRun=false,wishTitleTimer=null,wishAdvanceTimer=null;
+// 52 lời chúc pastel, dán như giấy note khắp màn hình trước; sau đó tiêu đề lớn mới nổi lên.
 const WISHES=[
-  ["Chúc em mỗi ngày đều vui vẻ nha","p"],["Chúc em mỗi ngày đều có tâm trạng thật tốt","y"],
-  ["Chào tuổi mới ngập tràn niềm vui","b"],["Mong em luôn tươi sáng rực rỡ","m"],
-  ["Mong em luôn được yêu thương chở che","l"],["Hôm nay là ngày đặc biệt của em","p"],
-  ["Mọi ước mơ đều thành hiện thực","y"],["Mong em thật nhiều niềm vui mỗi ngày","b"],
-  ["Mong em luôn được mọi người thương mến","m"],["Sinh nhật vui vẻ, tuổi mới rực rỡ","l"],
-  ["Chúc em những điều ngọt ngào nhất lòng","p"],["Luôn xinh đẹp và rạng rỡ mỗi ngày","y"],
-  ["Ngày mới bình an, thêm nhiều niềm vui","b"],["Mong mọi điều tốt đẹp đều tìm đến em","m"],
-  ["Hôm nay em là ngôi sao rực rỡ nhất","l"],["Yêu em thật nhiều, chúc mừng sinh nhật","p"],
-  ["Chúc em mọi sự như ý, vui mỗi ngày","y"],["Một năm mới thật diệu kỳ và ngọt ngào","b"],
-  ["Mong em khỏe mạnh, hay ăn chóng lớn","m"],["Chúc tuổi mới đầy ắp tiếng cười","l"],
-  ["Mong em nhận thật nhiều món quà dễ thương","p"],["Từng tháng trôi qua đều thêm kỷ niệm đẹp","y"]
+  'Chúc em mỗi ngày đều vui vẻ nha','Mong em luôn tươi sáng rực rỡ','Hôm nay là ngày đặc biệt của em','Mong em luôn được yêu thương chở che',
+  'Tuổi mới bình an, thêm nhiều niềm vui','Luôn xinh đẹp và rạng rỡ mỗi ngày','Mong mọi điều tốt đẹp đều tìm đến em','Yêu em thật nhiều, chúc mừng sinh nhật',
+  'Chúc những ước mơ nhỏ đều thành hiện thực','Mong em hay cười, hay được thương','Tuổi mới thêm thật nhiều điều bất ngờ đẹp','Chúc em khỏe mạnh, nhẹ nhàng mỗi ngày',
+  'Mong đời dịu dàng với em mọi lúc','Những cuộc gặp gỡ vui luôn tìm đến em','Chúc tim em luôn ấm áp và bình yên','Mong em nhận thật nhiều món quà dễ thương',
+  'Sinh nhật vui vẻ, tuổi mới rực rỡ','Mong em luôn giữ được nụ cười rất riêng','Chúc em những ngày mới đầy tiếng cười','Bình an, hạnh phúc và đủ đầy yêu thương',
+  'Mong mọi dự định em ấp ủ đều nở hoa','Chúc em luôn xinh tươi theo cách của mình','Ngày mới thật nhiều lý do để mỉm cười','Mong những chuyến đi thật đẹp đang chờ em',
+  'Chúc em được lắng nghe và thấu hiểu nhiều hơn','Tuổi mới ngập tràn niềm vui và sự tử tế','Mong quanh em luôn là người thật lòng thương','Chúc em mọi sự như ý, thuận buồm xuôi gió',
+  'Những kỷ niệm đẹp sẽ thêm thật nhiều nữa','Mong em ngủ ngon, sáng nào cũng tràn năng lượng','Chúc những ngày của em ngọt ngào như kẹo','Em xứng đáng với mọi điều tốt đẹp nhất',
+  'Mong em vững vàng trên con đường mình chọn','Chúc tuổi mới thật diệu kỳ và rực rỡ','Những điều bình dị rồi thành kỷ niệm đẹp','Mong em luôn được nâng niu và trân trọng',
+  'Chúc em nhận nhiều lời khen và lời yêu','Đường phía trước luôn có ánh sáng dịu dàng','Mong em đủ dũng khí cho những điều mình thích','Chúc em có thật nhiều bữa ngon và giấc ngủ ngon',
+  'Những bạn tốt, những trò vui luôn ở gần em','Mong mọi lo toan của em đều nhẹ đi nhiều','Chúc em một năm mới thật nhiều bất ngờ','Em là một điều đẹp đẽ giữa cuộc sống này',
+  'Mong em luôn giữ được lòng nhiệt huyết ấy','Chúc những ước thật nhỏ đều được đáp lời','Ngày sinh nhật thật ấm, thật nhiều hoa tươi','Mong em cười nhiều hơn, buồn ít đi thôi',
+  'Chúc em bước nào cũng có người dìu tâm','Những yêu thương sẽ tìm đến em mỗi ngày','Mong em mãi là phiên bản tươi đẹp của chính mình','Chúc Ly một tuổi mới thật bình yên và rực rỡ ♡'
 ];
-const WISH_POS=[[5,9],[21,5],[38,10],[57,6],[74,10],[89,8],[7,29],[25,27],[42,31],[62,27],[80,30],[93,28],[6,48],[21,58],[33,45],[68,45],[80,57],[92,48],[8,74],[28,78],[50,75],[72,77],[88,72]];
+const WISH_COLORS=['p','y','m','l','b'];
+function seededRng(seed){let t=seed>>>0;return function(){t+=0x6D2B79F5;let r=Math.imul(t^(t>>>15),1|t);r^=r+Math.imul(r^(r>>>7),61|r);return((r^(r>>>14))>>>0)/4294967296;};}
 function resetWishes(){
   wishesRun=false;
   if(wishTitleTimer){clearTimeout(wishTitleTimer);wishTitleTimer=null;}
@@ -1263,23 +1295,35 @@ function resetWishes(){
 }
 function buildWishes(){
   const c=document.getElementById('wishCloud');c.innerHTML='';
-  WISHES.forEach((w,i)=>{
-    const pos=WISH_POS[i%WISH_POS.length];
+  const rnd=seededRng(20261218);
+  WISHES.forEach((text,i)=>{
+    // Dải trên, dải dưới, hai biên trái/phải; chừa khoảng giữa cho tiêu đề nổi lên sau.
+    const band=Math.floor(rnd()*4);let x,y;
+    if(band===0){x=3+rnd()*90;y=4+rnd()*23;}
+    else if(band===1){x=3+rnd()*90;y=71+rnd()*23;}
+    else if(band===2){x=2+rnd()*13;y=34+rnd()*32;}
+    else{x=85+rnd()*13;y=34+rnd()*32;}
     const el=document.createElement('div');
-    el.className='wish-note c-'+w[1];
-    el.style.left=pos[0]+'%';el.style.top=pos[1]+'%';
-    el.style.setProperty('--r',(Math.random()*6-3).toFixed(1)+'deg');
-    el.style.setProperty('--d',(0.15+i*.16)+'s');
-    el.textContent=w[0];
+    el.className='wish-note c-'+WISH_COLORS[i%WISH_COLORS.length];
+    el.style.left=x.toFixed(1)+'%';el.style.top=y.toFixed(1)+'%';
+    el.style.setProperty('--r',(rnd()*6-3).toFixed(1)+'deg');
+    el.style.setProperty('--d',(0.35+i*.105)+'s');
+    el.textContent=text;
     c.appendChild(el);
   });
 }
 function enterWishes(){
   if(wishesRun)return;wishesRun=true;
-  buildWishes();showScene('wishes');
+  showScene('wishes');
   const title=document.getElementById('wishTitle');title.classList.remove('show');
-  wishTitleTimer=later(()=>title.classList.add('show'),2800);
-  wishAdvanceTimer=later(()=>{showScene('garland');beginGarlandReveal();},12200);
+  buildWishes();
+  // 52 note hiện lần lượt trước; sau khi kín màn hình, tiêu đề lớn "Chúc Mừng Sinh Nhật Ly" mới nổi lên.
+  wishTitleTimer=later(()=>title.classList.add('show'),6600);
+  // Xem xong, tự chuyển sang dây ảnh kỷ niệm chạy (không cần bấm nút).
+  wishAdvanceTimer=later(()=>{
+    if(wishAdvanceTimer){clearTimeout(wishAdvanceTimer);wishAdvanceTimer=null;}
+    showScene('garland');beginGarlandReveal();
+  },12600);
 }
 document.getElementById('wishNext').addEventListener('click',()=>{
   if(wishAdvanceTimer){clearTimeout(wishAdvanceTimer);wishAdvanceTimer=null;}
@@ -1313,7 +1357,7 @@ async function beginGarlandReveal(){
   document.getElementById('garlandFooter').textContent='Những bóng đèn sẽ lần lượt đánh thức từng kỷ niệm.';
   const focus=document.getElementById('photoFocus'),focusCaption=document.getElementById('focusCaption'),focusNumber=document.getElementById('focusNumber');
   focus.classList.remove('show','transitioning');
-  await wait(450);
+  await wait(650);
   for(let i=0;i<items.length;i++){
     if(run!==garlandRun)return;
     const item=items[i],sourceImg=item.querySelector('.photo-paper img');
@@ -1395,9 +1439,9 @@ function startFinale(){
   document.getElementById('toBirthday').classList.remove('show');
   document.getElementById('finaleSparkles').classList.remove('burst');
   // The sealed envelope opens slowly: flap first, seal pops, then the letter flies up out.
-  later(()=>{stage.classList.add('opened');finaleSparkleBurst();},1150);
-  later(()=>stage.classList.add('letter-emerge'),1950);
-  later(typeLetter,3550);
+  later(()=>{stage.classList.add('opened');finaleSparkleBurst();},1500);
+  later(()=>stage.classList.add('letter-emerge'),2350);
+  later(typeLetter,3950);
 }
 function typeSignature(){
   const sign=document.getElementById('letterSign'),full='thương thật nhiều ♡';
@@ -1633,7 +1677,7 @@ function initOpening3D(){
       pollen.children.forEach(pm=>pm.material.opacity=clamp01(p*1.5));
     }else if(t<3.95){
       const q=easeIO(clamp01((t-3.0)/.95));
-      if(!bgmStarted){bgmStarted=true;bgmSet(.5,1600);}
+      ensureBgm();bgmSet(.5,1600);
       flower.visible=true;
       petalSets.forEach(ps=>{ps.m.position.y=ps.dist*(1+q*.9);ps.mat.opacity=1-q;ps.holder.scale.setScalar(1+q*.5);});
       core.material.opacity=1-q;pollen.children.forEach(pm=>pm.material.opacity=1-q);
